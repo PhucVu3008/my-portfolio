@@ -20,11 +20,9 @@ if (themeToggle) {
 // Respect reduced motion — skip heavy animations
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ── Scroll progress + parallax + constellation ───────────────
+// ── Scroll progress + constellation ──────────────────────────
 (function initScrollFx() {
   const bar = document.getElementById('scroll-progress');
-  const blobs = document.querySelectorAll('.bg-blob');
-  const parallaxEnabled = !prefersReducedMotion && blobs.length > 0;
   let ticking = false;
   function onScroll() {
     if (ticking) return;
@@ -33,12 +31,6 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? window.scrollY / max : 0;
       if (bar) bar.style.setProperty('--scroll', String(p));
-      if (parallaxEnabled) {
-        blobs.forEach((el, i) => {
-          const speed = [0.06, 0.10, 0.08][i] || 0.06;
-          el.style.setProperty('--parallax-y', (window.scrollY * speed).toFixed(1) + 'px');
-        });
-      }
       ticking = false;
     });
   }
@@ -333,24 +325,19 @@ const revealObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.08 });
 if (prefersReducedMotion) { document.querySelectorAll('.reveal').forEach(el => { el.style.opacity='1'; el.style.transform='none'; }); } else { document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el)); }
 
-// Late-rendered content (projects from data.json) also needs reveal wiring.
-// MutationObserver picks up .reveal nodes added after initial scan.
-(function initLateReveal() {
-  const observeReveals = scope => {
-    scope.querySelectorAll('.reveal').forEach(el => {
-      if (prefersReducedMotion) { el.style.opacity = '1'; el.style.transform = 'none'; }
-      else revealObserver.observe(el);
-    });
-  };
-  new MutationObserver(muts => {
-    for (const m of muts) {
-      m.addedNodes.forEach(n => {
-        if (n.nodeType !== Node.ELEMENT_NODE) return;
-        if (n.classList && n.classList.contains('reveal')) observeReveals(n.parentNode || document);
-        else if (n.querySelectorAll) observeReveals(n);
-      });
-    }
-  }).observe(document.body, { childList: true, subtree: true });
+// ── Experience cards: fade up once, staggered (timings from 3d-portfolio) ──
+(function initExperienceReveal() {
+  const list = document.getElementById('experience-root');
+  if (!list || prefersReducedMotion) return;
+  const cards = [...list.querySelectorAll('.exp-card')];
+  cards.forEach((card, i) => card.style.setProperty('--reveal-delay', `${i * 0.1}s`));
+  list.classList.add('exp-list--armed');
+  const io = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('is-in');
+    io.unobserve(entry.target);
+  }), { rootMargin: '-50px' });
+  cards.forEach(card => io.observe(card));
 })();
 
 
@@ -526,90 +513,19 @@ function scheduleType() {
 setTimeout(type, 1800);
 
 
-// ── Experience (rendered from data.json) ─────────────────────
-// NOTE: bullets intentionally contain trusted HTML (<strong>, <code>)
-// from data.json — same trust level as projects desc. Do NOT reuse
-// this pattern for untrusted user input.
-(function initExperience() {
-  const root = document.getElementById('experience-root');
-  if (!root) return;
-
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-  fetch('data.json', { cache: 'no-cache' })
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(d => {
-      const items = d.experience || [];
-      root.innerHTML = items.map((e, i) => `
-        <article class="exp-item reveal reveal-delay-${(i % 5) + 1}">
-          <div class="exp-meta">
-            <p class="exp-period">${esc(e.period)}</p>
-            <p class="exp-company">${esc(e.company)}</p>
-          </div>
-          <div class="exp-body">
-            <h3 class="exp-role">${esc(e.role)}</h3>
-            <ul class="exp-bullets">
-              ${(e.bullets || []).map(b => `<li>${b}</li>`).join('')}
-            </ul>
-          </div>
-        </article>`).join('');
-      if (prefersReducedMotion) {
-        root.querySelectorAll('.reveal').forEach(el => {
-          el.style.opacity = '1'; el.style.transform = 'none';
-        });
-      }
-    })
-    .catch(() => {
-      root.innerHTML = '<p style="color:var(--color-mute)">could not load experience.</p>';
-    });
-})();
-
-
-// ── Projects (rendered from data.json) ───────────────────────
-// Single source of truth: edit data.json → projects list updates.
-// Fails silently to keep the page clean.
-(function initProjects() {
-  const root = document.getElementById('projects-root');
-  if (!root) return;
-
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-  fetch('data.json', { cache: 'no-cache' })
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(d => {
-      const projects = d.projects || [];
-      root.innerHTML = projects.map((p, i) => `
-        <article class="project-item reveal reveal-delay-${(i % 5) + 1}">
-          <div class="project-meta">
-            <p>${esc(p.period)}</p>
-            <p>${esc(p.category)}</p>
-          </div>
-          <div class="project-body">
-            <h3 class="project-name">${esc(p.name)}${p.contributor ? ' <span style="font-size:12px;opacity:0.5;">[contributor]</span>' : ''}</h3>
-            <p class="project-desc">${p.desc}</p>
-            <div class="project-tags">
-              ${(p.tags || []).map(t => `<span class="project-tag">${esc(t)}</span>`).join('')}
-            </div>
-            ${(p.links || []).length ? `
-            <div class="project-links">
-              ${(p.links || []).map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener">→ ${esc(l.label)}</a>`).join('')}
-            </div>` : ''}
-          </div>
-        </article>`).join('');
-      // Reveal animation is wired via MutationObserver below (next to
-      // revealObserver definition) — no action needed here, except for
-      // reduced-motion where elements must be visible immediately.
-      if (prefersReducedMotion) {
-        root.querySelectorAll('.reveal').forEach(el => {
-          el.style.opacity = '1'; el.style.transform = 'none';
-        });
-      }
-    })
-    .catch(() => {
-      root.innerHTML = '<p style="color:var(--color-mute)">could not load projects.</p>';
-    });
+// ── Skills keyboard (3D, lazy) ────────────────────────────────
+// Loads three.js only when the section is near; small screens and reduced motion keep the list.
+(function initSkillsKeyboard() {
+  const section = document.getElementById('skills');
+  if (!section || prefersReducedMotion || !matchMedia('(min-width: 769px) and (pointer: fine)').matches) return;
+  const io = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    io.disconnect();
+    import('./vendor/keyboard/mount.js')
+      .then(m => m.mountSkillsKeyboard(section))
+      .catch(err => console.warn('3D keyboard failed to load, keeping the skills list.', err));
+  }, { rootMargin: '400px 0px' });
+  io.observe(section);
 })();
 
 
@@ -705,9 +621,8 @@ setTimeout(type, 1800);
     const s = d.stats || {};
     const stats = [
       { label: 'contributions', sub: 'last 12 mo', value: fmt(s.contributionsLastYear || 0) },
-      { label: 'day streak',    sub: 'current',    value: fmt(s.currentStreak || 0) },
-      { label: 'public repos',  sub: 'owned',       value: fmt(s.publicRepos || 0) },
-      { label: 'stars earned',  sub: 'total',       value: fmt(s.totalStars || 0) },
+      { label: 'commits',       sub: 'last 12 mo', value: fmt(s.commitsLastYear || 0) },
+      { label: 'pull requests', sub: 'last 12 mo', value: fmt(s.pullRequestsLastYear || 0) },
     ];
 
     const statsHtml = `

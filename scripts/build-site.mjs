@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+// Renders data.json into the <!-- build:x --> regions of index.html so content ships as static HTML.
+// Usage: node scripts/build-site.mjs [--check]   (--check exits 1 when index.html is stale)
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const indexPath = resolve(root, 'index.html');
+const data = JSON.parse(readFileSync(resolve(root, 'data.json'), 'utf8'));
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const delay = i => `reveal-delay-${(i % 5) + 1}`;
+
+// Fields named desc/bullets/about/outcome hold trusted HTML from data.json; everything else is escaped.
+const renderers = {
+  hero: ({ person: p }) => `
+        <span class="hero-badge">[*]  ${esc(p.badge)}</span>
+        <p class="hero-name">${esc(p.name)} <span class="hero-name-alias">— ${esc(p.alias)}</span></p>
+        <h1 class="hero-headline">${esc(p.headline)}</h1>
+        <p class="hero-tagline">${esc(p.tagline)}</p>`,
+
+  about: d => `
+      <p class="about-text reveal reveal-delay-1">${d.about}</p>`,
+
+  skills: d => d.skills.map(g => `
+        <div>
+          <p class="skills-group-label">${esc(g.group)}</p>
+          <ul class="skills-list">
+            ${g.items.map(s => `<li${s.icon ? ` data-icon="${esc(s.icon)}" data-color="${esc(s.color)}"` : ''}>${esc(s.name)}</li>`).join('\n            ')}
+          </ul>
+        </div>`).join(''),
+
+  // Card layout adapted from 3d-portfolio's experience section (MIT): role, company, period timeline, skill badges.
+  experience: d => {
+    const skillsByName = new Map(d.skills.flatMap(g => g.items).map(s => [s.name, s]));
+    return d.experience.map(e => {
+      const [start, end] = e.period.split(' — ');
+      const badges = e.skills.map(name => {
+        const skill = skillsByName.get(name);
+        if (!skill) throw new Error(`experience "${e.company}" lists unknown skill "${name}"; use a name from data.json skills`);
+        const [source, icon] = skill.icon.split(':');
+        return `<span class="exp-badge"><img src="assets/icons/${esc(source)}-${esc(icon)}.svg" alt="" width="14" height="14" loading="lazy" />${esc(name)}</span>`;
+      });
+      return `
+        <article class="exp-card">
+          <header class="exp-card-head">
+            <div>
+              <h3 class="exp-role">${esc(e.role)}</h3>
+              <p class="exp-company">${esc(e.company)}</p>
+            </div>
+            <ol class="exp-periods">
+              <li class="exp-period${end === 'Present' ? ' exp-period--active' : ''}"><span class="exp-dot" aria-hidden="true"></span>${esc(start)} - ${esc(end)}</li>
+            </ol>
+          </header>
+          <ul class="exp-bullets">
+            ${e.bullets.map(b => `<li>${b}</li>`).join('\n            ')}
+          </ul>
+          ${badges.length ? `<div class="exp-badges">${badges.join('')}</div>` : ''}
+        </article>`;
+    }).join('');
+  },
+
+  projects: d => d.projects.map((p, i) => `
+        <article class="project-item reveal ${delay(i)}">
+          <div class="project-meta">
+            <p>${esc(p.period)}</p>
+            <p>${esc(p.category)}</p>
+          </div>
+          <div class="project-body">
+            <h3 class="project-name">${esc(p.name)}${p.contributor ? ' <span class="project-contributor">[contributor]</span>' : ''}</h3>
+            ${p.image ? `<img class="project-image" src="${esc(p.image)}" alt="${esc(p.imageAlt || p.name)}" loading="lazy" />` : ''}
+            <p class="project-desc">${p.desc}</p>
+            ${p.outcome ? `<p class="project-outcome">[=] ${p.outcome}</p>` : ''}
+            <div class="project-tags">
+              ${p.tags.map(t => `<span class="project-tag">${esc(t)}</span>`).join('')}
+            </div>
+            ${p.links?.length ? `<div class="project-links">
+              ${p.links.map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener">→ ${esc(l.label)}</a>`).join('')}
+            </div>` : ''}
+          </div>
+        </article>`).join(''),
+
+  education: d => d.education.map((e, i) => `
+      <div class="edu-item reveal ${delay(i)}">
+        <div class="edu-meta">
+          <p>${esc(e.period)}</p>
+          <p>${esc(e.location)}</p>
+        </div>
+        <div class="edu-body">
+          <h3 class="edu-degree">${esc(e.degree)}</h3>
+          <p class="edu-school">${esc(e.school)}</p>
+          <p class="edu-note">${esc(e.note)}</p>
+        </div>
+      </div>`).join(''),
+
+  certifications: d => d.certifications.map((c, i) => `
+        <div class="cert-item reveal ${delay(i)}">
+          <div class="cert-meta">
+            <p>${esc(c.year)}</p>
+            <p>${esc(c.category)}</p>
+          </div>
+          <div class="cert-body">
+            <h3 class="cert-name">${esc(c.name)}</h3>
+            <p class="cert-issuer">${esc(c.issuer)}</p>
+            <p class="cert-desc">${esc(c.desc)}</p>
+            ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener" class="cert-link">→ view certificate</a>` : ''}
+          </div>
+        </div>`).join(''),
+
+  contact: ({ contact: c }) => `
+      <h3 class="contact-headline reveal reveal-delay-1">${esc(c.headline).replace(/ (?=\S+$)/, '<br />')}</h3>
+      <p class="contact-sub reveal reveal-delay-2">${esc(c.sub)}</p>`,
+};
+
+// The 3D keyboard keys skills by slug and needs an icon and a hex colour for each; reject bad data here, not in the browser.
+const slugOf = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const seenSlugs = new Map();
+for (const { name, icon, color } of data.skills.flatMap(g => g.items)) {
+  if (!/^[a-z]+:[\w-]+$/.test(icon ?? '')) throw new Error(`skill "${name}" needs icon "<source>:<name>"`);
+  if (!/^#[0-9a-f]{6}$/i.test(color ?? '')) throw new Error(`skill "${name}" needs a 6-digit hex color`);
+  const slug = slugOf(name);
+  if (seenSlugs.has(slug)) throw new Error(`skills "${seenSlugs.get(slug)}" and "${name}" share the slug "${slug}"; rename one`);
+  seenSlugs.set(slug, name);
+}
+
+const before = readFileSync(indexPath, 'utf8');
+let after = before;
+for (const [name, render] of Object.entries(renderers)) {
+  const re = new RegExp(`(<!-- build:${name} -->)[\\s\\S]*?(\\n\\s*<!-- /build:${name} -->)`);
+  if (!re.test(after)) { console.error(`index.html is missing <!-- build:${name} --> markers`); process.exit(1); }
+  after = after.replace(re, (_, open, close) => open + render(data) + close);
+}
+
+if (process.argv.includes('--check')) {
+  if (after !== before) { console.error('index.html is stale. Run: npm run site:build'); process.exit(1); }
+  console.log('index.html is up to date with data.json');
+} else {
+  writeFileSync(indexPath, after);
+  console.log('index.html rendered from data.json');
+}

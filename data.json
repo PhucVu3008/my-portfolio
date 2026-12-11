@@ -9,7 +9,7 @@
   "person": {
     "name": "Vu Minh Phuc",
     "alias": "Evan",
-    "headline": "Backend Engineer & AI/ML Enthusiast",
+    "headline": "Backend Engineer (Node.js) · Computer Vision",
     "tagline": "B.Sc. Computer Science, Ton Duc Thang University. Building production backends with Node.js + TypeScript, and exploring AI/ML & Computer Vision.",
     "badge": "Node.js Developer @ KOOLA · open to backend & AI opportunities",
     "location": "Ho Chi Minh City, Vietnam",
@@ -19,49 +19,151 @@
     "kaggle": "https://www.kaggle.com/phucvu3008",
     "aptisUrl": "https://bit.ly/aptis-certificate"
   },
-  "about": "I am a B.Sc. Computer Science graduate from Ton Duc Thang University, currently working as a <strong>Node.js Developer at KOOLA International Technology Solutions</strong> — building and maintaining production backends with Fastify 4, TypeScript, and PostgreSQL, shipping a bilingual AI-powered website with Google Gemini + pgvector, and setting up Docker/CI-CD infrastructure.<br><br>Currently building an internal ERP for An Binh Foods (~200 employees, dried-fruit manufacturing) — now in development and pilot testing — alongside a face-attendance kiosk module with ArcFace recognition and multi-stage anti-spoofing.<br><br>On the AI side, I have hands-on experience in computer vision: face recognition with ArcFace, MediaPipe Face Mesh landmark detection, and a multi-stage anti-spoofing pipeline — alongside university-level study of Python, NumPy/Pandas, scikit-learn, and OpenCV.<br><br>I also bring 3+ years of teaching experience — independently leading coding classes for students aged 7–18 — which sharpened my communication, adaptability, and problem-solving skills. I am eager to grow in international, technically demanding environments.",
+  "about": "I'm a backend engineer at <strong>KOOLA International Technology Solutions</strong>, building production Node.js services with Fastify, TypeScript, and PostgreSQL — including a Gemini + pgvector AI assistant for koola.vn.<br><br>Right now I'm building an internal ERP for An Binh Foods (~200 employees, in pilot testing) and its face-attendance kiosk, with ArcFace recognition and multi-stage anti-spoofing.<br><br>B.Sc. Computer Science from Ton Duc Thang University. Three years of teaching code to kids taught me to explain technical work clearly.",
   "skills": [
     {
       "group": "ML / AI",
       "items": [
-        "Python",
-        "NumPy / Pandas",
-        "scikit-learn",
-        "PyTorch (basic)",
-        "OpenCV",
-        "ArcFace / MediaPipe"
+        {
+          "name": "Python",
+          "icon": "devicon:python",
+          "color": "#3776ab"
+        },
+        {
+          "name": "NumPy",
+          "icon": "devicon:numpy",
+          "color": "#4d77cf"
+        },
+        {
+          "name": "Pandas",
+          "icon": "devicon:pandas",
+          "color": "#150458"
+        },
+        {
+          "name": "scikit-learn",
+          "icon": "devicon:scikitlearn",
+          "color": "#f7931e"
+        },
+        {
+          "name": "PyTorch (basic)",
+          "icon": "devicon:pytorch",
+          "color": "#ee4c2c"
+        },
+        {
+          "name": "OpenCV",
+          "icon": "devicon:opencv",
+          "color": "#5c3ee8"
+        },
+        {
+          "name": "ArcFace",
+          "icon": "lucide:scan-face",
+          "color": "#14b8a6"
+        },
+        {
+          "name": "MediaPipe",
+          "icon": "si:mediapipe",
+          "color": "#0097a7"
+        },
+        {
+          "name": "Claude Code",
+          "icon": "ref:claude",
+          "color": "#d97757"
+        },
+        {
+          "name": "OpenCode",
+          "icon": "si:opencode",
+          "color": "#211e1e"
+        },
+        {
+          "name": "Cursor",
+          "icon": "si:cursor",
+          "color": "#111111"
+        }
       ]
     },
     {
       "group": "Backend & Web",
       "items": [
-        "Node.js",
-        "TypeScript",
-        "Fastify 4",
-        "Next.js 14",
-        "PostgreSQL",
-        "MongoDB",
-        "REST API / JWT"
+        {
+          "name": "Node.js",
+          "icon": "ref:nodejs",
+          "color": "#00952c"
+        },
+        {
+          "name": "TypeScript",
+          "icon": "ref:ts",
+          "color": "#008fd5"
+        },
+        {
+          "name": "Fastify 4",
+          "icon": "devicon:fastify",
+          "color": "#262626"
+        },
+        {
+          "name": "Next.js 14",
+          "icon": "ref:nextjs",
+          "color": "#333537"
+        },
+        {
+          "name": "PostgreSQL",
+          "icon": "ref:postgres",
+          "color": "#146888"
+        },
+        {
+          "name": "MongoDB",
+          "icon": "ref:mongodb",
+          "color": "#00c51b"
+        },
+        {
+          "name": "REST API",
+          "icon": "lucide:webhook",
+          "color": "#e11d48"
+        },
+        {
+          "name": "JWT",
+          "icon": "si:jsonwebtokens",
+          "color": "#d63aff"
+        }
       ]
     },
     {
       "group": "DevOps & Tools",
       "items": [
-        "Docker / Compose",
-        "Nginx",
-        "GitHub Actions CI/CD",
-        "Cloudflare Tunnel",
-        "Linux CLI",
-        "Git / GitHub"
-      ]
-    },
-    {
-      "group": "Soft Skills",
-      "items": [
-        "Teaching & Mentoring",
-        "Technical Communication",
-        "Teamwork",
-        "Problem Solving"
+        {
+          "name": "Docker / Compose",
+          "icon": "ref:docker",
+          "color": "#009fe8"
+        },
+        {
+          "name": "Nginx",
+          "icon": "ref:nginx",
+          "color": "#00a20b"
+        },
+        {
+          "name": "GitHub Actions CI/CD",
+          "icon": "devicon:githubactions",
+          "color": "#2088ff"
+        },
+        {
+          "name": "Cloudflare Tunnel",
+          "icon": "ref:cloudflare",
+          "color": "#f38020"
+        },
+        {
+          "name": "Linux CLI",
+          "icon": "ref:linux",
+          "color": "#333537"
+        },
+        {
+          "name": "Git",
+          "icon": "ref:git",
+          "color": "#ff4622"
+        },
+        {
+          "name": "GitHub",
+          "icon": "devicon:github",
+          "color": "#24292f"
+        }
       ]
     }
   ],
@@ -77,6 +179,20 @@
         "Containerised the entire stack (Fastify API + Next.js + Nginx + PostgreSQL) with Docker Compose and configured Cloudflare Tunnel for zero-trust ingress.",
         "Shipped automated CI/CD via GitHub Actions: build, test, rsync deploy to VPS on every push to <code>main</code>.",
         "Contributed face-attendance kiosk module to the company ERP: ArcFace recognition, MediaPipe Face Mesh landmark detection, and a multi-stage anti-spoofing pipeline (blink EAR + head-nod liveness + MiniFASNetV2)."
+      ],
+      "skills": [
+        "Node.js",
+        "TypeScript",
+        "Fastify 4",
+        "Next.js 14",
+        "PostgreSQL",
+        "JWT",
+        "Docker / Compose",
+        "Nginx",
+        "Cloudflare Tunnel",
+        "GitHub Actions CI/CD",
+        "ArcFace",
+        "MediaPipe"
       ]
     },
     {
@@ -88,6 +204,9 @@
         "Took full responsibility as the main instructor for multiple classes, ensuring lesson delivery, student engagement, and classroom management.",
         "Adapted teaching methods to different age groups and learning styles, developing students' logical thinking and foundational programming skills.",
         "Monitored student progress, provided constructive feedback, and maintained communication with parents."
+      ],
+      "skills": [
+        "Python"
       ]
     },
     {
@@ -98,7 +217,8 @@
         "Assisted the lead teacher in designing and organizing effective lesson plans tailored to student needs.",
         "Collaborated with instructors to identify learning challenges and proposed appropriate interventions.",
         "Provided additional instruction to students requiring extra support to grasp key concepts."
-      ]
+      ],
+      "skills": []
     },
     {
       "period": "Mar 2022 — Feb 2023",
@@ -108,7 +228,8 @@
         "Prepared teaching materials and set up necessary equipment before each class to ensure smooth lesson delivery.",
         "Managed student attendance and maintained accurate records.",
         "Assisted the lead teacher during lessons by supporting student engagement and reinforcing key concepts."
-      ]
+      ],
+      "skills": []
     }
   ],
   "education": [
@@ -139,7 +260,7 @@
       "links": []
     },
     {
-      "period": "2025 – now",
+      "period": "2026 – now",
       "category": "Full-Stack",
       "name": "koola.vn — Company Website",
       "desc": "Production monorepo for KOOLA International Technology Solutions. Bilingual (Vi/EN) site with an AI chat assistant powered by Google Gemini and pgvector semantic search, a full admin panel, JWT auth, and automated CI/CD deployment to a self-hosted VPS via GitHub Actions + rsync.",
@@ -194,7 +315,7 @@
       ]
     },
     {
-      "period": "2025 – now",
+      "period": "2026 – now",
       "category": "Computer Vision",
       "name": "ERP Face Attendance Kiosk",
       "contributor": true,
@@ -298,19 +419,36 @@
         "name": "ANBINHFOODS ERP — Intelligent Manufacturing Platform",
         "meta": "2026 – now · Full-Stack · [contributor]",
         "desc": "Internal ERP for a ~200-employee dried-fruit manufacturer, in development and pilot testing (React + Express/Prisma/Postgres + FastAPI AI service). 50 commits: warehouse slip UI with print/Excel export, maintenance workflow refactor, test suites, CI.",
-        "tags": ["React", "Express", "Prisma", "PostgreSQL", "FastAPI"]
+        "tags": [
+          "React",
+          "Express",
+          "Prisma",
+          "PostgreSQL",
+          "FastAPI"
+        ]
       },
       {
         "name": "koola.vn — Company Website",
-        "meta": "2025 – now · Full-Stack",
+        "meta": "2026 – now · Full-Stack",
         "desc": "Production bilingual site with Gemini AI assistant, pgvector search, admin panel, JWT auth, automated CI/CD to self-hosted VPS.",
-        "tags": ["Next.js", "Fastify", "PostgreSQL", "pgvector", "Docker"]
+        "tags": [
+          "Next.js",
+          "Fastify",
+          "PostgreSQL",
+          "pgvector",
+          "Docker"
+        ]
       },
       {
         "name": "ERP Face Attendance Kiosk",
-        "meta": "2025 – now · Computer Vision · [contributor]",
+        "meta": "2026 – now · Computer Vision · [contributor]",
         "desc": "Face recognition kiosk with multi-stage anti-spoofing pipeline and Face ID–style enrollment with pose validation.",
-        "tags": ["ArcFace", "MediaPipe", "MiniFASNetV2", "Python"]
+        "tags": [
+          "ArcFace",
+          "MediaPipe",
+          "MiniFASNetV2",
+          "Python"
+        ]
       }
     ]
   }

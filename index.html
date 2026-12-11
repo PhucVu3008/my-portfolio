@@ -31,9 +31,6 @@
   <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="bg-aurora" aria-hidden="true">
-    <span class="bg-blob bg-blob--a"></span>
-    <span class="bg-blob bg-blob--b"></span>
-    <span class="bg-blob bg-blob--c"></span>
     <span class="bg-grid"></span>
   </div>
   <a href="#about" class="skip-link">Skip to content</a>
@@ -75,7 +72,7 @@
 
   <!-- ── Hero ───────────────────────────────────────────────── -->
   <section class="hero" aria-label="Introduction">
-    <div class="hero-tui" role="img" aria-label="Terminal interface introduction">
+    <div class="hero-tui">
 
       <!-- Scanline overlay -->
       <div class="hero-scanlines" aria-hidden="true"></div>
@@ -99,13 +96,12 @@
  ╚══════╝  ╚═══╝  ╚═╝  ╚═╝╚═╝  ╚═══╝     ╚═══╝   ╚═════╝
         </pre>
 
-        <span class="hero-badge">[*]  Node.js Developer @ KOOLA &nbsp;·&nbsp; open to backend &amp; AI opportunities</span>
+        <!-- build:hero -->
+        <span class="hero-badge">[*]  Node.js Developer @ KOOLA · open to backend &amp; AI opportunities</span>
         <p class="hero-name">Vu Minh Phuc <span class="hero-name-alias">— Evan</span></p>
-        <h1 class="hero-headline">Backend Engineer &amp; AI/ML Enthusiast</h1>
-        <p class="hero-tagline">
-          B.Sc. Computer Science, Ton Duc Thang University. Building production backends<br />
-          with Node.js + TypeScript, and exploring AI/ML &amp; Computer Vision.
-        </p>
+        <h1 class="hero-headline">Backend Engineer (Node.js) · Computer Vision</h1>
+        <p class="hero-tagline">B.Sc. Computer Science, Ton Duc Thang University. Building production backends with Node.js + TypeScript, and exploring AI/ML &amp; Computer Vision.</p>
+        <!-- /build:hero -->
         <div class="hero-actions">
           <a href="#projects" class="btn-primary">view projects →</a>
           <a href="#about" class="btn-secondary">learn more ↓</a>
@@ -119,8 +115,6 @@
           <span class="tui-prompt-cmd" id="typed-cmd"></span><span class="tui-cursor">▋</span>
         </div>
         <div class="tui-keyhints">
-          <span>tab  switch section</span>
-          <span>ctrl+p  search</span>
           <span>Ho Chi Minh City, Vietnam</span>
         </div>
       </div>
@@ -140,25 +134,9 @@
     <div class="container">
       <h2 class="section-label reveal" id="about-label">about</h2>
 
-      <p class="about-text reveal reveal-delay-1">
-        I am a <strong>B.Sc. Computer Science graduate from Ton Duc Thang University</strong>, currently working as
-        a <strong>Node.js Developer at KOOLA International Technology Solutions</strong> — building
-        and maintaining production backends with Fastify 4, TypeScript, and PostgreSQL, shipping
-        a bilingual AI-powered website with Google Gemini + pgvector, and setting up
-        Docker/CI-CD infrastructure.
-        <br /><br />
-        Currently building an internal ERP for An Binh Foods (~200 employees, dried-fruit
-        manufacturing) — now in development and pilot testing — alongside a face-attendance
-        kiosk module with ArcFace recognition and multi-stage anti-spoofing.
-        <br /><br />
-        On the AI side, I have hands-on experience in computer vision: face recognition with
-        ArcFace, MediaPipe Face Mesh landmark detection, and a multi-stage anti-spoofing pipeline
-        — alongside university-level study of Python, NumPy/Pandas, scikit-learn, and OpenCV.
-        <br /><br />
-        I also bring 3+ years of teaching experience — independently leading coding classes for
-        students aged 7–18 — which sharpened my communication, adaptability, and problem-solving
-        skills. I am eager to grow in international, technically demanding environments.
-      </p>
+      <!-- build:about -->
+      <p class="about-text reveal reveal-delay-1">I'm a backend engineer at <strong>KOOLA International Technology Solutions</strong>, building production Node.js services with Fastify, TypeScript, and PostgreSQL — including a Gemini + pgvector AI assistant for koola.vn.<br><br>Right now I'm building an internal ERP for An Binh Foods (~200 employees, in pilot testing) and its face-attendance kiosk, with ArcFace recognition and multi-stage anti-spoofing.<br><br>B.Sc. Computer Science from Ton Duc Thang University. Three years of teaching code to kids taught me to explain technical work clearly.</p>
+      <!-- /build:about -->
 
       <div class="about-meta reveal reveal-delay-2">
         <span class="about-meta-item">[*] Ho Chi Minh City, Vietnam</span>
@@ -186,54 +164,49 @@
       <h2 class="section-label reveal" id="skills-label">skills</h2>
 
       <div class="skills-grid reveal reveal-delay-1">
-
+        <!-- build:skills -->
         <div>
           <p class="skills-group-label">ML / AI</p>
           <ul class="skills-list">
-            <li>Python</li>
-            <li>NumPy / Pandas</li>
-            <li>scikit-learn</li>
-            <li>PyTorch (basic)</li>
-            <li>OpenCV</li>
-            <li>ArcFace / MediaPipe</li>
+            <li data-icon="devicon:python" data-color="#3776ab">Python</li>
+            <li data-icon="devicon:numpy" data-color="#4d77cf">NumPy</li>
+            <li data-icon="devicon:pandas" data-color="#150458">Pandas</li>
+            <li data-icon="devicon:scikitlearn" data-color="#f7931e">scikit-learn</li>
+            <li data-icon="devicon:pytorch" data-color="#ee4c2c">PyTorch (basic)</li>
+            <li data-icon="devicon:opencv" data-color="#5c3ee8">OpenCV</li>
+            <li data-icon="lucide:scan-face" data-color="#14b8a6">ArcFace</li>
+            <li data-icon="si:mediapipe" data-color="#0097a7">MediaPipe</li>
+            <li data-icon="ref:claude" data-color="#d97757">Claude Code</li>
+            <li data-icon="si:opencode" data-color="#211e1e">OpenCode</li>
+            <li data-icon="si:cursor" data-color="#111111">Cursor</li>
           </ul>
         </div>
-
         <div>
           <p class="skills-group-label">Backend &amp; Web</p>
           <ul class="skills-list">
-            <li>Node.js</li>
-            <li>TypeScript</li>
-            <li>Fastify 4</li>
-            <li>Next.js 14</li>
-            <li>PostgreSQL</li>
-            <li>MongoDB</li>
-            <li>REST API / JWT</li>
+            <li data-icon="ref:nodejs" data-color="#00952c">Node.js</li>
+            <li data-icon="ref:ts" data-color="#008fd5">TypeScript</li>
+            <li data-icon="devicon:fastify" data-color="#262626">Fastify 4</li>
+            <li data-icon="ref:nextjs" data-color="#333537">Next.js 14</li>
+            <li data-icon="ref:postgres" data-color="#146888">PostgreSQL</li>
+            <li data-icon="ref:mongodb" data-color="#00c51b">MongoDB</li>
+            <li data-icon="lucide:webhook" data-color="#e11d48">REST API</li>
+            <li data-icon="si:jsonwebtokens" data-color="#d63aff">JWT</li>
           </ul>
         </div>
-
         <div>
           <p class="skills-group-label">DevOps &amp; Tools</p>
           <ul class="skills-list">
-            <li>Docker / Compose</li>
-            <li>Nginx</li>
-            <li>GitHub Actions CI/CD</li>
-            <li>Cloudflare Tunnel</li>
-            <li>Linux CLI</li>
-            <li>Git / GitHub</li>
+            <li data-icon="ref:docker" data-color="#009fe8">Docker / Compose</li>
+            <li data-icon="ref:nginx" data-color="#00a20b">Nginx</li>
+            <li data-icon="devicon:githubactions" data-color="#2088ff">GitHub Actions CI/CD</li>
+            <li data-icon="ref:cloudflare" data-color="#f38020">Cloudflare Tunnel</li>
+            <li data-icon="ref:linux" data-color="#333537">Linux CLI</li>
+            <li data-icon="ref:git" data-color="#ff4622">Git</li>
+            <li data-icon="devicon:github" data-color="#24292f">GitHub</li>
           </ul>
         </div>
-
-        <div>
-          <p class="skills-group-label">Soft Skills</p>
-          <ul class="skills-list">
-            <li>Teaching &amp; Mentoring</li>
-            <li>Technical Communication</li>
-            <li>Teamwork</li>
-            <li>Problem Solving</li>
-          </ul>
-        </div>
-
+        <!-- /build:skills -->
       </div>
     </div>
   </section>
@@ -244,30 +217,81 @@
     <div class="container">
       <h2 class="section-label reveal" id="exp-label">experience</h2>
 
-      <div class="experience-list" id="experience-root">
-        <!-- Populated at runtime by script.js from data.json. -->
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ── Education ──────────────────────────────────────────── -->
-  <section class="section" id="education" aria-labelledby="edu-label">
-    <div class="container">
-      <h2 class="section-label reveal" id="edu-label">education</h2>
-
-      <div class="edu-item reveal reveal-delay-1">
-        <div class="edu-meta">
-          <p>Aug 2021 — Jun 2025</p>
-          <p>Vietnam</p>
-        </div>
-        <div class="edu-body">
-          <h3 class="edu-degree">B.Sc. Computer Science — Graduated</h3>
-          <p class="edu-school">Ton Duc Thang University</p>
-          <p class="edu-note">
-            [*] Coursework in algorithms, data structures, software engineering, databases, and machine learning fundamentals.
-          </p>
-        </div>
+      <div class="exp-list" id="experience-root">
+        <!-- build:experience -->
+        <article class="exp-card">
+          <header class="exp-card-head">
+            <div>
+              <h3 class="exp-role">Node.js Developer</h3>
+              <p class="exp-company">KOOLA International Technology Solutions</p>
+            </div>
+            <ol class="exp-periods">
+              <li class="exp-period exp-period--active"><span class="exp-dot" aria-hidden="true"></span>Jan 2026 - Present</li>
+            </ol>
+          </header>
+          <ul class="exp-bullets">
+            <li>Built and maintained the production backend for <strong>koola.vn</strong> using Fastify 4 + TypeScript, serving bilingual (Vi/EN) content with a full admin API secured by JWT access/refresh tokens.</li>
+            <li>Integrated Google Gemini API with <strong>pgvector</strong> semantic search on PostgreSQL to power an AI chat assistant — handling embedding generation, vector similarity queries, and streaming responses.</li>
+            <li>Designed raw-SQL repositories (no ORM) against PostgreSQL 16, authored migrations, and set up Prometheus health-check endpoints.</li>
+            <li>Containerised the entire stack (Fastify API + Next.js + Nginx + PostgreSQL) with Docker Compose and configured Cloudflare Tunnel for zero-trust ingress.</li>
+            <li>Shipped automated CI/CD via GitHub Actions: build, test, rsync deploy to VPS on every push to <code>main</code>.</li>
+            <li>Contributed face-attendance kiosk module to the company ERP: ArcFace recognition, MediaPipe Face Mesh landmark detection, and a multi-stage anti-spoofing pipeline (blink EAR + head-nod liveness + MiniFASNetV2).</li>
+          </ul>
+          <div class="exp-badges"><span class="exp-badge"><img src="assets/icons/ref-nodejs.svg" alt="" width="14" height="14" loading="lazy" />Node.js</span><span class="exp-badge"><img src="assets/icons/ref-ts.svg" alt="" width="14" height="14" loading="lazy" />TypeScript</span><span class="exp-badge"><img src="assets/icons/devicon-fastify.svg" alt="" width="14" height="14" loading="lazy" />Fastify 4</span><span class="exp-badge"><img src="assets/icons/ref-nextjs.svg" alt="" width="14" height="14" loading="lazy" />Next.js 14</span><span class="exp-badge"><img src="assets/icons/ref-postgres.svg" alt="" width="14" height="14" loading="lazy" />PostgreSQL</span><span class="exp-badge"><img src="assets/icons/si-jsonwebtokens.svg" alt="" width="14" height="14" loading="lazy" />JWT</span><span class="exp-badge"><img src="assets/icons/ref-docker.svg" alt="" width="14" height="14" loading="lazy" />Docker / Compose</span><span class="exp-badge"><img src="assets/icons/ref-nginx.svg" alt="" width="14" height="14" loading="lazy" />Nginx</span><span class="exp-badge"><img src="assets/icons/ref-cloudflare.svg" alt="" width="14" height="14" loading="lazy" />Cloudflare Tunnel</span><span class="exp-badge"><img src="assets/icons/devicon-githubactions.svg" alt="" width="14" height="14" loading="lazy" />GitHub Actions CI/CD</span><span class="exp-badge"><img src="assets/icons/lucide-scan-face.svg" alt="" width="14" height="14" loading="lazy" />ArcFace</span><span class="exp-badge"><img src="assets/icons/si-mediapipe.svg" alt="" width="14" height="14" loading="lazy" />MediaPipe</span></div>
+        </article>
+        <article class="exp-card">
+          <header class="exp-card-head">
+            <div>
+              <h3 class="exp-role">Programming Teacher</h3>
+              <p class="exp-company">Algorithmics Vietnam</p>
+            </div>
+            <ol class="exp-periods">
+              <li class="exp-period"><span class="exp-dot" aria-hidden="true"></span>Apr 2023 - Aug 2025</li>
+            </ol>
+          </header>
+          <ul class="exp-bullets">
+            <li>Independently led coding classes for students aged 7–18, covering Scratch, Python, and Lua.</li>
+            <li>Took full responsibility as the main instructor for multiple classes, ensuring lesson delivery, student engagement, and classroom management.</li>
+            <li>Adapted teaching methods to different age groups and learning styles, developing students' logical thinking and foundational programming skills.</li>
+            <li>Monitored student progress, provided constructive feedback, and maintained communication with parents.</li>
+          </ul>
+          <div class="exp-badges"><span class="exp-badge"><img src="assets/icons/devicon-python.svg" alt="" width="14" height="14" loading="lazy" />Python</span></div>
+        </article>
+        <article class="exp-card">
+          <header class="exp-card-head">
+            <div>
+              <h3 class="exp-role">Teaching Assistant</h3>
+              <p class="exp-company">mangoSTEEMS Vietnam</p>
+            </div>
+            <ol class="exp-periods">
+              <li class="exp-period"><span class="exp-dot" aria-hidden="true"></span>Aug 2022 - Dec 2022</li>
+            </ol>
+          </header>
+          <ul class="exp-bullets">
+            <li>Assisted the lead teacher in designing and organizing effective lesson plans tailored to student needs.</li>
+            <li>Collaborated with instructors to identify learning challenges and proposed appropriate interventions.</li>
+            <li>Provided additional instruction to students requiring extra support to grasp key concepts.</li>
+          </ul>
+          
+        </article>
+        <article class="exp-card">
+          <header class="exp-card-head">
+            <div>
+              <h3 class="exp-role">Teaching Assistant</h3>
+              <p class="exp-company">KDI Education</p>
+            </div>
+            <ol class="exp-periods">
+              <li class="exp-period"><span class="exp-dot" aria-hidden="true"></span>Mar 2022 - Feb 2023</li>
+            </ol>
+          </header>
+          <ul class="exp-bullets">
+            <li>Prepared teaching materials and set up necessary equipment before each class to ensure smooth lesson delivery.</li>
+            <li>Managed student attendance and maintained accurate records.</li>
+            <li>Assisted the lead teacher during lessons by supporting student engagement and reinforcing key concepts.</li>
+          </ul>
+          
+        </article>
+        <!-- /build:experience -->
       </div>
     </div>
   </section>
@@ -279,7 +303,110 @@
       <h2 class="section-label reveal" id="proj-label">projects</h2>
 
       <div class="projects-list" id="projects-root">
-        <!-- Populated at runtime by script.js from data.json. -->
+        <!-- build:projects -->
+        <article class="project-item reveal reveal-delay-1">
+          <div class="project-meta">
+            <p>2026 – now</p>
+            <p>Full-Stack</p>
+          </div>
+          <div class="project-body">
+            <h3 class="project-name">ANBINHFOODS ERP — Intelligent Manufacturing Platform <span class="project-contributor">[contributor]</span></h3>
+            
+            <p class="project-desc">Company ERP system built for An Binh Foods, a dried-fruit manufacturer, covering the full operations loop: quotation, purchasing, warehouse, vacuum-drying production, quality, finance, and HR. Three services: React 18 + Vite frontend, Express 5 + Prisma + PostgreSQL 16 backend (155 models, ~90 services), and a FastAPI AI service with RAG chatbot and ReAct agent. My contributions (50 commits): warehouse receipt/issue slip UI with print and Excel export, maintenance request (YCSC) workflow refactor, purchase request detail layout, plus test suites and CI workflow.</p>
+            
+            <div class="project-tags">
+              <span class="project-tag">React 18</span><span class="project-tag">Express 5</span><span class="project-tag">Prisma</span><span class="project-tag">PostgreSQL</span><span class="project-tag">FastAPI</span><span class="project-tag">TypeScript</span><span class="project-tag">Docker</span>
+            </div>
+            
+          </div>
+        </article>
+        <article class="project-item reveal reveal-delay-2">
+          <div class="project-meta">
+            <p>2026 – now</p>
+            <p>Full-Stack</p>
+          </div>
+          <div class="project-body">
+            <h3 class="project-name">koola.vn — Company Website</h3>
+            
+            <p class="project-desc">Production monorepo for KOOLA International Technology Solutions. Bilingual (Vi/EN) site with an AI chat assistant powered by Google Gemini and pgvector semantic search, a full admin panel, JWT auth, and automated CI/CD deployment to a self-hosted VPS via GitHub Actions + rsync.</p>
+            
+            <div class="project-tags">
+              <span class="project-tag">Next.js 14</span><span class="project-tag">Fastify</span><span class="project-tag">TypeScript</span><span class="project-tag">PostgreSQL</span><span class="project-tag">pgvector</span><span class="project-tag">Google Gemini</span><span class="project-tag">Docker</span>
+            </div>
+            <div class="project-links">
+              <a href="https://koola.vn" target="_blank" rel="noopener">→ live site</a>
+            </div>
+          </div>
+        </article>
+        <article class="project-item reveal reveal-delay-3">
+          <div class="project-meta">
+            <p>2025</p>
+            <p>Full-Stack</p>
+          </div>
+          <div class="project-body">
+            <h3 class="project-name">Koola Demo — Full-Stack Boilerplate</h3>
+            
+            <p class="project-desc">Full-stack starter built to validate the KOOLA architecture before production. Node.js/Express REST API with JWT authentication, MongoDB, and a Next.js 15 frontend. Containerised with Docker Compose for one-command local development.</p>
+            
+            <div class="project-tags">
+              <span class="project-tag">Node.js</span><span class="project-tag">Express</span><span class="project-tag">MongoDB</span><span class="project-tag">Next.js 15</span><span class="project-tag">TypeScript</span><span class="project-tag">Docker</span><span class="project-tag">JWT</span>
+            </div>
+            
+          </div>
+        </article>
+        <article class="project-item reveal reveal-delay-4">
+          <div class="project-meta">
+            <p>2025</p>
+            <p>Computer Vision</p>
+          </div>
+          <div class="project-body">
+            <h3 class="project-name">Traffic Sign Detection — Non-AI</h3>
+            
+            <p class="project-desc">University project demonstrating traffic sign detection using classical computer vision techniques — no deep learning. Combines colour-based segmentation and geometric shape analysis to locate and classify road signs, highlighting the contrast between traditional CV and modern neural approaches.</p>
+            
+            <div class="project-tags">
+              <span class="project-tag">Computer Vision</span><span class="project-tag">OpenCV</span><span class="project-tag">Image Processing</span><span class="project-tag">Python</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/PhucVu3008/Trafic_Sign_Detection_NonAI" target="_blank" rel="noopener">→ github</a>
+            </div>
+          </div>
+        </article>
+        <article class="project-item reveal reveal-delay-5">
+          <div class="project-meta">
+            <p>2026 – now</p>
+            <p>Computer Vision</p>
+          </div>
+          <div class="project-body">
+            <h3 class="project-name">ERP Face Attendance Kiosk <span class="project-contributor">[contributor]</span></h3>
+            
+            <p class="project-desc">Face attendance kiosk module built inside a company ERP system. Implemented ArcFace-based face recognition with a multi-stage anti-spoofing pipeline: blink detection via Eye Aspect Ratio (EAR), head-nod liveness challenge, and passive liveness with MiniFASNetV2. Used MediaPipe Face Mesh for landmark detection and YuNet for robust face detection. Admin enrollment flow features Face ID–style auto-capture with pose validation.</p>
+            
+            <div class="project-tags">
+              <span class="project-tag">ArcFace</span><span class="project-tag">MediaPipe</span><span class="project-tag">YuNet</span><span class="project-tag">MiniFASNetV2</span><span class="project-tag">Anti-Spoofing</span><span class="project-tag">Python</span><span class="project-tag">TypeScript</span><span class="project-tag">OpenCV</span>
+            </div>
+            
+          </div>
+        </article>
+        <article class="project-item reveal reveal-delay-1">
+          <div class="project-meta">
+            <p>2025</p>
+            <p>Desktop App</p>
+          </div>
+          <div class="project-body">
+            <h3 class="project-name">GimJi Restaurant Management <span class="project-contributor">[contributor]</span></h3>
+            
+            <p class="project-desc">Team project building a restaurant management desktop app in C# WinForms with a clean 3-layer architecture. Responsible for the Order, Payment, and Login modules — including UI design, business logic, and data access layers.</p>
+            
+            <div class="project-tags">
+              <span class="project-tag">C#</span><span class="project-tag">WinForms</span><span class="project-tag">3-Layer Architecture</span><span class="project-tag">SQL Server</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/thanhlongqax/GimJiRestaurant" target="_blank" rel="noopener">→ github</a>
+            </div>
+          </div>
+        </article>
+        <!-- /build:projects -->
       </div>
 
       <p class="reveal reveal-delay-3" style="margin-top: var(--sp-xl); font-size: 14px; color: var(--color-mute);">
@@ -304,13 +431,35 @@
   </section>
 
 
+  <!-- ── Education ──────────────────────────────────────────── -->
+  <section class="section" id="education" aria-labelledby="edu-label">
+    <div class="container">
+      <h2 class="section-label reveal" id="edu-label">education</h2>
+
+      <!-- build:education -->
+      <div class="edu-item reveal reveal-delay-1">
+        <div class="edu-meta">
+          <p>Aug 2021 — Jun 2025</p>
+          <p>Vietnam</p>
+        </div>
+        <div class="edu-body">
+          <h3 class="edu-degree">B.Sc. Computer Science — Graduated</h3>
+          <p class="edu-school">Ton Duc Thang University</p>
+          <p class="edu-note">[*] Coursework in algorithms, data structures, software engineering, databases, and machine learning fundamentals.</p>
+        </div>
+      </div>
+      <!-- /build:education -->
+    </div>
+  </section>
+
+
   <!-- ── Certifications ─────────────────────────────────────── -->
   <section class="section" id="certifications" aria-labelledby="cert-label">
     <div class="container">
       <h2 class="section-label reveal" id="cert-label">certifications</h2>
 
       <div class="cert-list">
-
+        <!-- build:certifications -->
         <div class="cert-item reveal reveal-delay-1">
           <div class="cert-meta">
             <p>2024</p>
@@ -319,14 +468,10 @@
           <div class="cert-body">
             <h3 class="cert-name">APTIS English — B2</h3>
             <p class="cert-issuer">British Council</p>
-            <p class="cert-desc">
-              Cambridge ESOL-aligned assessment covering reading, writing, listening, and speaking.
-              B2 (Upper-Intermediate) — capable of professional communication in English.
-            </p>
+            <p class="cert-desc">Cambridge ESOL-aligned assessment covering reading, writing, listening, and speaking. B2 (Upper-Intermediate) — capable of professional communication in English.</p>
             <a href="https://bit.ly/aptis-certificate" target="_blank" rel="noopener" class="cert-link">→ view certificate</a>
           </div>
         </div>
-
         <div class="cert-item reveal reveal-delay-2">
           <div class="cert-meta">
             <p>2024</p>
@@ -335,13 +480,10 @@
           <div class="cert-body">
             <h3 class="cert-name">Introduction to Machine Learning</h3>
             <p class="cert-issuer">Kaggle</p>
-            <p class="cert-desc">
-              Covered decision trees, random forests, gradient boosting, cross-validation,
-              and pipelines using scikit-learn on real-world tabular datasets.
-            </p>
+            <p class="cert-desc">Covered decision trees, random forests, gradient boosting, cross-validation, and pipelines using scikit-learn on real-world tabular datasets.</p>
+            
           </div>
         </div>
-
         <div class="cert-item reveal reveal-delay-3">
           <div class="cert-meta">
             <p>2024</p>
@@ -350,13 +492,11 @@
           <div class="cert-body">
             <h3 class="cert-name">Intermediate Machine Learning</h3>
             <p class="cert-issuer">Kaggle</p>
-            <p class="cert-desc">
-              Advanced topics: missing value handling, categorical encoding, XGBoost,
-              data leakage, and feature engineering for tabular ML competitions.
-            </p>
+            <p class="cert-desc">Advanced topics: missing value handling, categorical encoding, XGBoost, data leakage, and feature engineering for tabular ML competitions.</p>
+            
           </div>
         </div>
-
+        <!-- /build:certifications -->
       </div>
     </div>
   </section>
@@ -367,11 +507,10 @@
     <div class="container">
       <h2 class="section-label reveal" id="contact-label">contact</h2>
 
-      <h3 class="contact-headline reveal reveal-delay-1">Let's work<br />together.</h3>
-      <p class="contact-sub reveal reveal-delay-2">
-        Currently a Node.js Developer at KOOLA — open to backend and AI/ML opportunities.
-        Feel free to reach out — I will get back to you within 24 hours.
-      </p>
+      <!-- build:contact -->
+      <h3 class="contact-headline reveal reveal-delay-1">Let&#39;s work<br />together.</h3>
+      <p class="contact-sub reveal reveal-delay-2">Currently a Node.js Developer at KOOLA — open to backend and AI/ML opportunities. Feel free to reach out — I will get back to you within 24 hours.</p>
+      <!-- /build:contact -->
 
       <div class="contact-links reveal reveal-delay-3">
         <div class="contact-link-row">

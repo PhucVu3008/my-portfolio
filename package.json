@@ -4,9 +4,23 @@
   "type": "module",
   "scripts": {
     "resume:check": "node scripts/generate-resume.mjs --check",
-    "resume:build": "node scripts/generate-resume.mjs"
+    "resume:build": "node scripts/generate-resume.mjs",
+    "site:build": "node scripts/build-site.mjs",
+    "site:check": "node scripts/build-site.mjs --check",
+    "vendor:icons": "node scripts/vendor-icons.mjs",
+    "keyboard:build": "node scripts/build-keyboard.mjs"
   },
   "devDependencies": {
-    "puppeteer": "^22.15.0"
+    "@chibi3d/runtime": "0.5.0",
+    "@react-three/fiber": "9.6.1",
+    "devicon": "2.18.0",
+    "esbuild": "0.28.2",
+    "gsap": "3.12.5",
+    "lucide-static": "1.90.0",
+    "puppeteer": "^22.15.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "simple-icons": "16.40.0",
+    "three": "0.185.1"
   }
 }
