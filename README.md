@@ -26,7 +26,7 @@ A single-page personal portfolio built with pure HTML, CSS, and vanilla JavaScri
 | **Skills** | Languages, frameworks, databases, tools |
 | **Experience** | Work history (most recent first) |
 | **Projects** | Selected projects with tech tags, optional `image` and `outcome` |
-| **Activity** | GitHub contribution heatmap, stats, recent repos (auto-updated weekly) |
+| **Activity** | GitHub contribution heatmap, calendar stats, top languages (auto-updated weekly) |
 | **Education** | Degree, school, coursework |
 | **Certifications** | Language + ML certificates |
 | **Contact** | Email, GitHub, LinkedIn |

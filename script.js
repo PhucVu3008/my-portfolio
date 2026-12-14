@@ -551,87 +551,69 @@ setTimeout(type, 1800);
     return 'just now';
   }
 
-  const fmt = n => (n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'k' : String(n));
+  const fmt = n => Number(n || 0).toLocaleString('en-US');
 
   const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
-  // Build a GitHub-style contribution heatmap: 7 rows (Sun→Sat) × N week
-  // columns. Each day maps to an intensity level 0–4 relative to the busiest day.
+  // GitHub-style heatmap: 7 rows (Sun→Sat) × N week columns, levels by quartile of the non-zero days
+  // so one 80-contribution day doesn't wash every other day out to the palest green.
   function heatmapHtml(cal) {
     if (!cal || !cal.days || !cal.days.length) return '';
-    const byDate = new Map(cal.days.map(x => [x.d, x.c]));
-    const max = cal.max || 1;
-    const level = c => c === 0 ? 0 : c >= max * 0.75 ? 4 : c >= max * 0.5 ? 3 : c >= max * 0.25 ? 2 : 1;
+    const sorted = cal.days.map(x => x.c).filter(Boolean).sort((a, b) => a - b);
+    const q = f => sorted[Math.floor((sorted.length - 1) * f)] ?? 1;
+    const cuts = [q(0.25), q(0.5), q(0.75)];
+    const level = c => c === 0 ? 0 : 1 + cuts.filter(cut => c > cut).length;
 
-    // Start from the Sunday on/before the first day so columns align by week.
     const first = new Date(cal.days[0].d + 'T00:00:00Z');
-    const last  = new Date(cal.days[cal.days.length - 1].d + 'T00:00:00Z');
-    const start = new Date(first);
-    start.setUTCDate(start.getUTCDate() - start.getUTCDay());
+    const pad = first.getUTCDay(); // blank cells before the first day so rows line up by weekday
+    const cells = [...Array(pad).fill(null), ...cal.days];
+    const weeks = Math.ceil(cells.length / 7);
 
-    const cols = [];       // each col = array of 7 cells (may be null)
-    const monthLabels = []; // { col, name }
-    let col = [];
+    const labels = [];
     let lastMonth = -1;
-    for (let cur = new Date(start); cur <= last; cur.setUTCDate(cur.getUTCDate() + 1)) {
-      const iso = cur.toISOString().slice(0, 10);
-      const inRange = cur >= first;
-      const c = inRange ? (byDate.get(iso) || 0) : null;
-      col.push(c === null ? null : { iso, c, lvl: level(c) });
-      if (cur.getUTCDay() === 6) { // Saturday → close the column
-        const m = cur.getUTCMonth();
-        if (m !== lastMonth) { monthLabels.push({ col: cols.length, name: MONTHS[m] }); lastMonth = m; }
-        cols.push(col); col = [];
-      }
+    for (let w = 0; w < weeks; w++) {
+      const day = cells[w * 7] ?? cells[pad]; // only week 0 starts with padding
+      const m = new Date(day.d + 'T00:00:00Z').getUTCMonth();
+      if (m === lastMonth) continue;
+      lastMonth = m;
+      if (w > 0 && weeks - w > 2 && (labels.length === 0 || w - labels.at(-1).w >= 3)) labels.push({ w, name: MONTHS[m] });
     }
-    if (col.length) cols.push(col);
-
-    const cells = cols.map(c => `
-      <div class="hm-col">
-        ${Array.from({ length: 7 }, (_, r) => {
-          const cell = c[r];
-          if (!cell) return '<span class="hm-cell hm-empty"></span>';
-          return `<span class="hm-cell" data-lvl="${cell.lvl}" title="${cell.c} on ${cell.iso}"></span>`;
-        }).join('')}
-      </div>`).join('');
-
-    const labels = monthLabels.map(m =>
-      `<span class="hm-month" style="grid-column:${m.col + 1}">${m.name}</span>`).join('');
 
     return `
       <div class="activity-block">
-        <h3 class="activity-block-title">// ${cal.total} contributions in the last year</h3>
-        <div class="activity-heatmap-wrap">
-          <div class="hm-months" style="grid-template-columns:repeat(${cols.length},11px)">${labels}</div>
-          <div class="activity-heatmap">${cells}</div>
-          <div class="hm-legend">
-            <span>less</span>
-            <span class="hm-cell" data-lvl="0"></span>
-            <span class="hm-cell" data-lvl="1"></span>
-            <span class="hm-cell" data-lvl="2"></span>
-            <span class="hm-cell" data-lvl="3"></span>
-            <span class="hm-cell" data-lvl="4"></span>
-            <span>more</span>
+        <h3 class="activity-block-title">// contribution calendar</h3>
+        <div class="activity-heatmap-wrap" style="--weeks:${weeks}">
+          <div class="hm-months" aria-hidden="true">${labels.map(l => `<span style="grid-column:${l.w + 1}">${l.name}</span>`).join('')}</div>
+          <div class="activity-heatmap" role="img" aria-label="${esc(cal.total)} contributions in the last year">
+            ${cells.map(x => x ? `<span class="hm-cell" data-lvl="${level(x.c)}" title="${esc(x.c)} on ${esc(x.d)}"></span>` : '<span class="hm-cell hm-empty"></span>').join('')}
           </div>
+        </div>
+        <div class="hm-legend" aria-hidden="true">
+          less ${[0, 1, 2, 3, 4].map(l => `<span class="hm-cell" data-lvl="${l}"></span>`).join('')} more
         </div>
       </div>`;
   }
 
-  function render(d) {
-    const s = d.stats || {};
-    const stats = [
-      { label: 'contributions', sub: 'last 12 mo', value: fmt(s.contributionsLastYear || 0) },
-      { label: 'commits',       sub: 'last 12 mo', value: fmt(s.commitsLastYear || 0) },
-      { label: 'pull requests', sub: 'last 12 mo', value: fmt(s.pullRequestsLastYear || 0) },
+  // Counts from the public calendar, which includes private-repo work; the API's commit and PR totals only see public repos.
+  function calendarStats(cal) {
+    const days = cal?.days ?? [];
+    let run = 0, longest = 0;
+    for (const x of days) { run = x.c ? run + 1 : 0; longest = Math.max(longest, run); }
+    return [
+      { label: 'contributions', value: fmt(cal?.total ?? 0) },
+      { label: 'active days', value: String(days.filter(x => x.c).length) },
+      { label: 'longest streak', value: `${longest}d` },
     ];
+  }
 
+  function render(d) {
     const statsHtml = `
       <div class="activity-stats">
-        ${stats.map(x => `
+        ${calendarStats(d.calendar).map(x => `
           <div class="activity-stat">
             <span class="activity-stat-value">${esc(x.value)}</span>
             <span class="activity-stat-label">${esc(x.label)}</span>
-            <span class="activity-stat-sub">${esc(x.sub)}</span>
+            <span class="activity-stat-sub">last 12 mo</span>
           </div>`).join('')}
       </div>`;
 
@@ -651,48 +633,19 @@ setTimeout(type, 1800);
         </div>
       </div>` : '';
 
-    const repos = d.recentRepos || [];
-    const repoHtml = repos.length ? `
-      <div class="activity-block">
-        <h3 class="activity-block-title">// recently pushed</h3>
-        <div class="activity-repos">
-          ${repos.map(r => `
-            <a class="activity-repo" href="${esc(r.url)}" target="_blank" rel="noopener">
-              <span class="activity-repo-head">
-                <span class="activity-repo-name">${esc(r.name)}</span>
-                ${r.stars ? `<span class="activity-repo-stars">★ ${fmt(r.stars)}</span>` : ''}
-              </span>
-              ${r.description ? `<span class="activity-repo-desc">${esc(r.description)}</span>` : ''}
-              <span class="activity-repo-foot">
-                ${r.language ? `<span class="activity-lang-dot" style="background:${esc(r.languageColor || '#888')}"></span>${esc(r.language)}` : ''}
-                <span class="activity-repo-when">${esc(timeAgo(r.pushedAt))}</span>
-              </span>
-            </a>`).join('')}
-        </div>
-      </div>` : '';
+    const lastPush = d.feed?.find(f => f.type === 'push' && f.repo && timeAgo(f.when));
+    const profile = `<a href="${esc(d.profileUrl)}" target="_blank" rel="noopener">@${esc(d.username)}</a>`;
+    const stamp = [
+      lastPush && `last push ${esc(timeAgo(lastPush.when))} to <a href="https://github.com/${esc(lastPush.repo)}" target="_blank" rel="noopener">${esc(lastPush.repo.split('/').pop())}</a>`,
+      d.generatedAt && `synced ${esc(timeAgo(d.generatedAt))}`,
+      profile,
+    ].filter(Boolean).join(' · ');
 
-    const feed = d.feed || [];
-    const feedHtml = feed.length ? `
-      <div class="activity-block">
-        <h3 class="activity-block-title">// recent events</h3>
-        <ul class="activity-feed">
-          ${feed.map(f => `
-            <li class="activity-feed-item">
-              <span class="activity-feed-text">${esc(f.text)}
-                <a href="https://github.com/${esc(f.repo)}" target="_blank" rel="noopener">${esc(f.repo)}</a>
-              </span>
-              <span class="activity-feed-when">${esc(timeAgo(f.when))}</span>
-            </li>`).join('')}
-        </ul>
-      </div>` : '';
-
-    const stamp = d.generatedAt
-      ? `synced ${timeAgo(d.generatedAt)} · <a href="${esc(d.profileUrl)}" target="_blank" rel="noopener">@${esc(d.username)}</a>`
-      : `<a href="${esc(d.profileUrl)}" target="_blank" rel="noopener">@${esc(d.username)}</a>`;
-
-    root.innerHTML = statsHtml + heatmapHtml(d.calendar) + langHtml + repoHtml + feedHtml +
-      `<p class="activity-stamp">${stamp}</p>`;
+    root.innerHTML = statsHtml + heatmapHtml(d.calendar) + langHtml + `<p class="activity-stamp">${stamp}</p>`;
     root.dataset.state = 'ready';
+    // Narrow screens scroll the heatmap; start at the most recent weeks.
+    const wrap = root.querySelector('.activity-heatmap-wrap');
+    if (wrap) wrap.scrollLeft = wrap.scrollWidth;
   }
 
   fetch('data/github-activity.json', { cache: 'no-cache' })

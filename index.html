@@ -135,25 +135,25 @@
       <h2 class="section-label reveal" id="about-label">about</h2>
 
       <!-- build:about -->
-      <p class="about-text reveal reveal-delay-1">I'm a backend engineer at <strong>KOOLA International Technology Solutions</strong>, building production Node.js services with Fastify, TypeScript, and PostgreSQL — including a Gemini + pgvector AI assistant for koola.vn.<br><br>Right now I'm building an internal ERP for An Binh Foods (~200 employees, in pilot testing) and its face-attendance kiosk, with ArcFace recognition and multi-stage anti-spoofing.<br><br>B.Sc. Computer Science from Ton Duc Thang University. Three years of teaching code to kids taught me to explain technical work clearly.</p>
+      <div class="about-grid">
+        <p class="about-text reveal reveal-delay-1">I'm a backend engineer at <strong>KOOLA International Technology Solutions</strong>, building production Node.js services with Fastify, TypeScript, and PostgreSQL — including a Gemini + pgvector AI assistant for koola.vn.<br><br>Right now I'm building an internal ERP for An Binh Foods (~200 employees, in pilot testing) and its face-attendance kiosk, with ArcFace recognition and multi-stage anti-spoofing.<br><br>B.Sc. Computer Science from Ton Duc Thang University. Three years of teaching code to kids taught me to explain technical work clearly.</p>
+        <aside class="about-card reveal reveal-delay-2" aria-label="Quick facts">
+          <p class="about-card-cmd" aria-hidden="true"><span>$</span> cat whoami.yml</p>
+          <dl class="about-facts">
+            <div><dt>role</dt><dd>Backend Engineer (Node.js)</dd></div>
+            <div><dt>at</dt><dd>KOOLA</dd></div>
+            <div><dt>building</dt><dd>ERP + face-attendance kiosk</dd></div>
+            <div><dt>stack</dt><dd>Node.js, TypeScript, Postgres</dd></div>
+            <div><dt>exploring</dt><dd>Computer Vision, ArcFace</dd></div>
+            <div><dt>degree</dt><dd>B.Sc. CS, Ton Duc Thang Univ.</dd></div>
+            <div><dt>based in</dt><dd>Ho Chi Minh City, VN</dd></div>
+            <div><dt>english</dt><dd><a href="https://bit.ly/aptis-certificate" target="_blank" rel="noopener">B2 · APTIS certified</a></dd></div>
+            <div class="about-fact--live"><dt>status</dt><dd><span class="exp-dot" aria-hidden="true"></span>open to backend &amp; AI roles</dd></div>
+          </dl>
+        </aside>
+      </div>
       <!-- /build:about -->
 
-      <div class="about-meta reveal reveal-delay-2">
-        <span class="about-meta-item">[*] Ho Chi Minh City, Vietnam</span>
-        <span class="about-meta-item">
-          [*] <a href="mailto:vmphuc3008@gmail.com">vmphuc3008@gmail.com</a>
-        </span>
-        <span class="about-meta-item">
-          [*] <a href="https://www.linkedin.com/in/evanvu" target="_blank" rel="noopener">linkedin/evanvu</a>
-        </span>
-        <span class="about-meta-item">
-          [*] <a href="https://github.com/PhucVu3008" target="_blank" rel="noopener">github/PhucVu3008</a>
-        </span>
-        <span class="about-meta-item">
-          [*] English B2
-          (<a href="https://bit.ly/aptis-certificate" target="_blank" rel="noopener">APTIS certified</a>)
-        </span>
-      </div>
     </div>
   </section>
 
@@ -312,10 +312,15 @@
           <div class="project-body">
             <h3 class="project-name">ANBINHFOODS ERP — Intelligent Manufacturing Platform <span class="project-contributor">[contributor]</span></h3>
             
-            <p class="project-desc">Company ERP system built for An Binh Foods, a dried-fruit manufacturer, covering the full operations loop: quotation, purchasing, warehouse, vacuum-drying production, quality, finance, and HR. Three services: React 18 + Vite frontend, Express 5 + Prisma + PostgreSQL 16 backend (155 models, ~90 services), and a FastAPI AI service with RAG chatbot and ReAct agent. My contributions (50 commits): warehouse receipt/issue slip UI with print and Excel export, maintenance request (YCSC) workflow refactor, purchase request detail layout, plus test suites and CI workflow.</p>
+            <p class="project-desc">Company ERP for An Binh Foods, a dried-fruit manufacturer, covering quotation, purchasing, warehouse, vacuum-drying production, quality, finance, and HR.</p>
+            <ul class="project-highlights" role="list">
+              <li>Three services: React 18 + Vite frontend, Express 5 + Prisma + PostgreSQL 16 backend (155 models, ~90 services), FastAPI AI service with a RAG chatbot and ReAct agent.</li>
+              <li>Built warehouse receipt/issue slip UI with print and Excel export, and the purchase request detail layout.</li>
+              <li>Refactored the maintenance request (YCSC) workflow; added test suites and the CI workflow (50 commits).</li>
+            </ul>
             
             <div class="project-tags">
-              <span class="project-tag">React 18</span><span class="project-tag">Express 5</span><span class="project-tag">Prisma</span><span class="project-tag">PostgreSQL</span><span class="project-tag">FastAPI</span><span class="project-tag">TypeScript</span><span class="project-tag">Docker</span>
+              <span class="project-tag">React 18</span><span class="project-tag">Express 5</span><span class="project-tag">Prisma</span><span class="project-tag"><img src="assets/icons/ref-postgres.svg" alt="" width="14" height="14" loading="lazy" />PostgreSQL</span><span class="project-tag">FastAPI</span><span class="project-tag"><img src="assets/icons/ref-ts.svg" alt="" width="14" height="14" loading="lazy" />TypeScript</span><span class="project-tag"><img src="assets/icons/ref-docker.svg" alt="" width="14" height="14" loading="lazy" />Docker</span>
             </div>
             
           </div>
@@ -323,22 +328,48 @@
         <article class="project-item reveal reveal-delay-2">
           <div class="project-meta">
             <p>2026 – now</p>
+            <p>Computer Vision</p>
+          </div>
+          <div class="project-body">
+            <h3 class="project-name">ERP Face Attendance Kiosk <span class="project-contributor">[contributor]</span></h3>
+            
+            <p class="project-desc">Face attendance kiosk module inside the An Binh Foods ERP, with ArcFace recognition and a multi-stage anti-spoofing pipeline.</p>
+            <ul class="project-highlights" role="list">
+              <li>Liveness checks: blink detection via Eye Aspect Ratio (EAR), head-nod challenge, and passive liveness with MiniFASNetV2.</li>
+              <li>YuNet face detection and MediaPipe Face Mesh landmarks.</li>
+              <li>Admin enrollment with Face ID–style auto-capture and pose validation.</li>
+            </ul>
+            
+            <div class="project-tags">
+              <span class="project-tag"><img src="assets/icons/lucide-scan-face.svg" alt="" width="14" height="14" loading="lazy" />ArcFace</span><span class="project-tag"><img src="assets/icons/si-mediapipe.svg" alt="" width="14" height="14" loading="lazy" />MediaPipe</span><span class="project-tag">YuNet</span><span class="project-tag">MiniFASNetV2</span><span class="project-tag">Anti-Spoofing</span><span class="project-tag"><img src="assets/icons/devicon-python.svg" alt="" width="14" height="14" loading="lazy" />Python</span><span class="project-tag"><img src="assets/icons/ref-ts.svg" alt="" width="14" height="14" loading="lazy" />TypeScript</span><span class="project-tag"><img src="assets/icons/devicon-opencv.svg" alt="" width="14" height="14" loading="lazy" />OpenCV</span>
+            </div>
+            
+          </div>
+        </article>
+        <article class="project-item reveal reveal-delay-3">
+          <div class="project-meta">
+            <p>2026 – now</p>
             <p>Full-Stack</p>
           </div>
           <div class="project-body">
             <h3 class="project-name">koola.vn — Company Website</h3>
             
-            <p class="project-desc">Production monorepo for KOOLA International Technology Solutions. Bilingual (Vi/EN) site with an AI chat assistant powered by Google Gemini and pgvector semantic search, a full admin panel, JWT auth, and automated CI/CD deployment to a self-hosted VPS via GitHub Actions + rsync.</p>
+            <p class="project-desc">Production monorepo for KOOLA International Technology Solutions: bilingual (Vi/EN) company site with a full admin panel.</p>
+            <ul class="project-highlights" role="list">
+              <li>AI chat assistant powered by Google Gemini with pgvector semantic search.</li>
+              <li>JWT auth for the admin panel.</li>
+              <li>CI/CD to a self-hosted VPS via GitHub Actions + rsync.</li>
+            </ul>
             
             <div class="project-tags">
-              <span class="project-tag">Next.js 14</span><span class="project-tag">Fastify</span><span class="project-tag">TypeScript</span><span class="project-tag">PostgreSQL</span><span class="project-tag">pgvector</span><span class="project-tag">Google Gemini</span><span class="project-tag">Docker</span>
+              <span class="project-tag"><img src="assets/icons/ref-nextjs.svg" alt="" width="14" height="14" loading="lazy" />Next.js 14</span><span class="project-tag"><img src="assets/icons/devicon-fastify.svg" alt="" width="14" height="14" loading="lazy" />Fastify</span><span class="project-tag"><img src="assets/icons/ref-ts.svg" alt="" width="14" height="14" loading="lazy" />TypeScript</span><span class="project-tag"><img src="assets/icons/ref-postgres.svg" alt="" width="14" height="14" loading="lazy" />PostgreSQL</span><span class="project-tag">pgvector</span><span class="project-tag">Google Gemini</span><span class="project-tag"><img src="assets/icons/ref-docker.svg" alt="" width="14" height="14" loading="lazy" />Docker</span>
             </div>
             <div class="project-links">
               <a href="https://koola.vn" target="_blank" rel="noopener">→ live site</a>
             </div>
           </div>
         </article>
-        <article class="project-item reveal reveal-delay-3">
+        <article class="project-item reveal reveal-delay-4">
           <div class="project-meta">
             <p>2025</p>
             <p>Full-Stack</p>
@@ -346,15 +377,19 @@
           <div class="project-body">
             <h3 class="project-name">Koola Demo — Full-Stack Boilerplate</h3>
             
-            <p class="project-desc">Full-stack starter built to validate the KOOLA architecture before production. Node.js/Express REST API with JWT authentication, MongoDB, and a Next.js 15 frontend. Containerised with Docker Compose for one-command local development.</p>
+            <p class="project-desc">Full-stack starter built to validate the KOOLA architecture before production.</p>
+            <ul class="project-highlights" role="list">
+              <li>Node.js/Express REST API with JWT authentication and MongoDB.</li>
+              <li>Next.js 15 frontend; Docker Compose for one-command local development.</li>
+            </ul>
             
             <div class="project-tags">
-              <span class="project-tag">Node.js</span><span class="project-tag">Express</span><span class="project-tag">MongoDB</span><span class="project-tag">Next.js 15</span><span class="project-tag">TypeScript</span><span class="project-tag">Docker</span><span class="project-tag">JWT</span>
+              <span class="project-tag"><img src="assets/icons/ref-nodejs.svg" alt="" width="14" height="14" loading="lazy" />Node.js</span><span class="project-tag">Express</span><span class="project-tag"><img src="assets/icons/ref-mongodb.svg" alt="" width="14" height="14" loading="lazy" />MongoDB</span><span class="project-tag"><img src="assets/icons/ref-nextjs.svg" alt="" width="14" height="14" loading="lazy" />Next.js 15</span><span class="project-tag"><img src="assets/icons/ref-ts.svg" alt="" width="14" height="14" loading="lazy" />TypeScript</span><span class="project-tag"><img src="assets/icons/ref-docker.svg" alt="" width="14" height="14" loading="lazy" />Docker</span><span class="project-tag"><img src="assets/icons/si-jsonwebtokens.svg" alt="" width="14" height="14" loading="lazy" />JWT</span>
             </div>
             
           </div>
         </article>
-        <article class="project-item reveal reveal-delay-4">
+        <article class="project-item reveal reveal-delay-5">
           <div class="project-meta">
             <p>2025</p>
             <p>Computer Vision</p>
@@ -362,30 +397,18 @@
           <div class="project-body">
             <h3 class="project-name">Traffic Sign Detection — Non-AI</h3>
             
-            <p class="project-desc">University project demonstrating traffic sign detection using classical computer vision techniques — no deep learning. Combines colour-based segmentation and geometric shape analysis to locate and classify road signs, highlighting the contrast between traditional CV and modern neural approaches.</p>
+            <p class="project-desc">University project detecting traffic signs with classical computer vision, no deep learning.</p>
+            <ul class="project-highlights" role="list">
+              <li>Colour-based segmentation plus geometric shape analysis to locate and classify road signs.</li>
+              <li>Contrasts traditional CV with modern neural approaches.</li>
+            </ul>
             
             <div class="project-tags">
-              <span class="project-tag">Computer Vision</span><span class="project-tag">OpenCV</span><span class="project-tag">Image Processing</span><span class="project-tag">Python</span>
+              <span class="project-tag">Computer Vision</span><span class="project-tag"><img src="assets/icons/devicon-opencv.svg" alt="" width="14" height="14" loading="lazy" />OpenCV</span><span class="project-tag">Image Processing</span><span class="project-tag"><img src="assets/icons/devicon-python.svg" alt="" width="14" height="14" loading="lazy" />Python</span>
             </div>
             <div class="project-links">
               <a href="https://github.com/PhucVu3008/Trafic_Sign_Detection_NonAI" target="_blank" rel="noopener">→ github</a>
             </div>
-          </div>
-        </article>
-        <article class="project-item reveal reveal-delay-5">
-          <div class="project-meta">
-            <p>2026 – now</p>
-            <p>Computer Vision</p>
-          </div>
-          <div class="project-body">
-            <h3 class="project-name">ERP Face Attendance Kiosk <span class="project-contributor">[contributor]</span></h3>
-            
-            <p class="project-desc">Face attendance kiosk module built inside a company ERP system. Implemented ArcFace-based face recognition with a multi-stage anti-spoofing pipeline: blink detection via Eye Aspect Ratio (EAR), head-nod liveness challenge, and passive liveness with MiniFASNetV2. Used MediaPipe Face Mesh for landmark detection and YuNet for robust face detection. Admin enrollment flow features Face ID–style auto-capture with pose validation.</p>
-            
-            <div class="project-tags">
-              <span class="project-tag">ArcFace</span><span class="project-tag">MediaPipe</span><span class="project-tag">YuNet</span><span class="project-tag">MiniFASNetV2</span><span class="project-tag">Anti-Spoofing</span><span class="project-tag">Python</span><span class="project-tag">TypeScript</span><span class="project-tag">OpenCV</span>
-            </div>
-            
           </div>
         </article>
         <article class="project-item reveal reveal-delay-1">
@@ -396,7 +419,10 @@
           <div class="project-body">
             <h3 class="project-name">GimJi Restaurant Management <span class="project-contributor">[contributor]</span></h3>
             
-            <p class="project-desc">Team project building a restaurant management desktop app in C# WinForms with a clean 3-layer architecture. Responsible for the Order, Payment, and Login modules — including UI design, business logic, and data access layers.</p>
+            <p class="project-desc">Team project: restaurant management desktop app in C# WinForms with a 3-layer architecture.</p>
+            <ul class="project-highlights" role="list">
+              <li>Owned the Order, Payment, and Login modules across UI, business logic, and data access.</li>
+            </ul>
             
             <div class="project-tags">
               <span class="project-tag">C#</span><span class="project-tag">WinForms</span><span class="project-tag">3-Layer Architecture</span><span class="project-tag">SQL Server</span>

@@ -13,7 +13,19 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const delay = i => `reveal-delay-${(i % 5) + 1}`;
 
-// Fields named desc/bullets/about/outcome hold trusted HTML from data.json; everything else is escaped.
+const allSkills = data.skills.flatMap(g => g.items);
+const skillsByName = new Map(allSkills.map(s => [s.name, s]));
+// "Next.js 14", "Docker / Compose", "PyTorch (basic)" -> the bare tool name, so project tags find their skill logo.
+const baseName = name => name.split(/ (?:\/|\(|\d)/)[0];
+const skillsByBase = new Map(allSkills.map(s => [baseName(s.name), s]));
+const logoFor = name => {
+  const skill = skillsByName.get(name) ?? skillsByBase.get(baseName(name));
+  if (!skill) return '';
+  const [source, icon] = skill.icon.split(':');
+  return `<img src="assets/icons/${esc(source)}-${esc(icon)}.svg" alt="" width="14" height="14" loading="lazy" />`;
+};
+
+// Fields named desc/bullets/highlights/about/outcome hold trusted HTML from data.json; everything else is escaped.
 const renderers = {
   hero: ({ person: p }) => `
         <span class="hero-badge">[*]  ${esc(p.badge)}</span>
@@ -22,7 +34,18 @@ const renderers = {
         <p class="hero-tagline">${esc(p.tagline)}</p>`,
 
   about: d => `
-      <p class="about-text reveal reveal-delay-1">${d.about}</p>`,
+      <div class="about-grid">
+        <p class="about-text reveal reveal-delay-1">${d.about}</p>
+        <aside class="about-card reveal reveal-delay-2" aria-label="Quick facts">
+          <p class="about-card-cmd" aria-hidden="true"><span>$</span> cat whoami.yml</p>
+          <dl class="about-facts">
+            ${d.aboutFacts.map(f => {
+              const value = f.href ? `<a href="${esc(f.href)}" target="_blank" rel="noopener">${esc(f.value)}</a>` : esc(f.value);
+              return `<div${f.live ? ' class="about-fact--live"' : ''}><dt>${esc(f.label)}</dt><dd>${f.live ? '<span class="exp-dot" aria-hidden="true"></span>' : ''}${value}</dd></div>`;
+            }).join('\n            ')}
+          </dl>
+        </aside>
+      </div>`,
 
   skills: d => d.skills.map(g => `
         <div>
@@ -34,14 +57,11 @@ const renderers = {
 
   // Card layout adapted from 3d-portfolio's experience section (MIT): role, company, period timeline, skill badges.
   experience: d => {
-    const skillsByName = new Map(d.skills.flatMap(g => g.items).map(s => [s.name, s]));
     return d.experience.map(e => {
       const [start, end] = e.period.split(' — ');
       const badges = e.skills.map(name => {
-        const skill = skillsByName.get(name);
-        if (!skill) throw new Error(`experience "${e.company}" lists unknown skill "${name}"; use a name from data.json skills`);
-        const [source, icon] = skill.icon.split(':');
-        return `<span class="exp-badge"><img src="assets/icons/${esc(source)}-${esc(icon)}.svg" alt="" width="14" height="14" loading="lazy" />${esc(name)}</span>`;
+        if (!skillsByName.has(name)) throw new Error(`experience "${e.company}" lists unknown skill "${name}"; use a name from data.json skills`);
+        return `<span class="exp-badge">${logoFor(name)}${esc(name)}</span>`;
       });
       return `
         <article class="exp-card">
@@ -72,9 +92,12 @@ const renderers = {
             <h3 class="project-name">${esc(p.name)}${p.contributor ? ' <span class="project-contributor">[contributor]</span>' : ''}</h3>
             ${p.image ? `<img class="project-image" src="${esc(p.image)}" alt="${esc(p.imageAlt || p.name)}" loading="lazy" />` : ''}
             <p class="project-desc">${p.desc}</p>
+            ${p.highlights?.length ? `<ul class="project-highlights" role="list">
+              ${p.highlights.map(h => `<li>${h}</li>`).join('\n              ')}
+            </ul>` : ''}
             ${p.outcome ? `<p class="project-outcome">[=] ${p.outcome}</p>` : ''}
             <div class="project-tags">
-              ${p.tags.map(t => `<span class="project-tag">${esc(t)}</span>`).join('')}
+              ${p.tags.map(t => `<span class="project-tag">${logoFor(t)}${esc(t)}</span>`).join('')}
             </div>
             ${p.links?.length ? `<div class="project-links">
               ${p.links.map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener">→ ${esc(l.label)}</a>`).join('')}
@@ -117,12 +140,19 @@ const renderers = {
 // The 3D keyboard keys skills by slug and needs an icon and a hex colour for each; reject bad data here, not in the browser.
 const slugOf = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const seenSlugs = new Map();
-for (const { name, icon, color } of data.skills.flatMap(g => g.items)) {
+for (const { name, icon, color } of allSkills) {
   if (!/^[a-z]+:[\w-]+$/.test(icon ?? '')) throw new Error(`skill "${name}" needs icon "<source>:<name>"`);
   if (!/^#[0-9a-f]{6}$/i.test(color ?? '')) throw new Error(`skill "${name}" needs a 6-digit hex color`);
   const slug = slugOf(name);
   if (seenSlugs.has(slug)) throw new Error(`skills "${seenSlugs.get(slug)}" and "${name}" share the slug "${slug}"; rename one`);
   seenSlugs.set(slug, name);
+}
+
+if (!Array.isArray(data.aboutFacts)) throw new Error('data.json needs an "aboutFacts" array');
+for (const p of data.projects) if (p.highlights && !Array.isArray(p.highlights)) throw new Error(`project "${p.name}" highlights must be an array`);
+for (const f of data.aboutFacts) {
+  if (!f.label || !f.value) throw new Error(`aboutFacts entry ${JSON.stringify(f)} needs a label and a value`);
+  if (f.href && !/^https:\/\//.test(f.href)) throw new Error(`aboutFacts "${f.label}" href must be https`);
 }
 
 const before = readFileSync(indexPath, 'utf8');
