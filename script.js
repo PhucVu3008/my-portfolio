@@ -325,6 +325,25 @@ const revealObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.08 });
 if (prefersReducedMotion) { document.querySelectorAll('.reveal').forEach(el => { el.style.opacity='1'; el.style.transform='none'; }); } else { document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el)); }
 
+// ── Contact: copy email (button stays hidden without JS or a clipboard) ──
+(function initCopyEmail() {
+  const button = document.getElementById('contact-copy');
+  const status = document.getElementById('contact-copy-status');
+  if (!button || !navigator.clipboard) return;
+  button.hidden = false;
+  let resetTimer;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.email);
+      status.textContent = 'copied to clipboard';
+    } catch {
+      status.textContent = 'copy failed, select the address above';
+    }
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => { status.textContent = ''; }, 2500);
+  });
+})();
+
 // ── Experience cards: fade up once, staggered (timings from 3d-portfolio) ──
 (function initExperienceReveal() {
   const list = document.getElementById('experience-root');

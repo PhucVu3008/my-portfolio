@@ -212,7 +212,7 @@
       "location": "Vietnam",
       "degree": "B.Sc. Computer Science — Graduated",
       "school": "Ton Duc Thang University",
-      "note": "[*] Coursework in algorithms, data structures, software engineering, databases, and machine learning fundamentals."
+      "coursework": ["Algorithms", "Data structures", "Software engineering", "Databases", "Machine learning"]
     }
   ],
   "projects": [

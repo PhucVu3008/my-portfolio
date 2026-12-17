@@ -12,6 +12,7 @@ const data = JSON.parse(readFileSync(resolve(root, 'data.json'), 'utf8'));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const delay = i => `reveal-delay-${(i % 5) + 1}`;
+const SOCIAL_LINKS = ['linkedin', 'github', 'kaggle'];
 
 const allSkills = data.skills.flatMap(g => g.items);
 const skillsByName = new Map(allSkills.map(s => [s.name, s]));
@@ -105,36 +106,60 @@ const renderers = {
           </div>
         </article>`).join(''),
 
-  education: d => d.education.map((e, i) => `
-      <div class="edu-item reveal ${delay(i)}">
-        <div class="edu-meta">
-          <p>${esc(e.period)}</p>
-          <p>${esc(e.location)}</p>
+  education: d => d.education.map((e, i) => {
+    const [start, end] = e.period.split(' — ');
+    return `
+      <article class="exp-card reveal ${delay(i)}">
+        <header class="exp-card-head">
+          <div>
+            <h3 class="exp-role">${esc(e.degree)}</h3>
+            <p class="exp-company">${esc(e.school)} · ${esc(e.location)}</p>
+          </div>
+          <ol class="exp-periods">
+            <li class="exp-period"><span class="exp-dot" aria-hidden="true"></span>${esc(start)} - ${esc(end)}</li>
+          </ol>
+        </header>
+        <div class="edu-coursework">
+          <h4 class="edu-coursework-label">coursework</h4>
+          <ul class="exp-badges" role="list">${e.coursework.map(c => `<li class="exp-badge">${esc(c)}</li>`).join('')}</ul>
         </div>
-        <div class="edu-body">
-          <h3 class="edu-degree">${esc(e.degree)}</h3>
-          <p class="edu-school">${esc(e.school)}</p>
-          <p class="edu-note">${esc(e.note)}</p>
-        </div>
-      </div>`).join(''),
+      </article>`;
+  }).join(''),
 
   certifications: d => d.certifications.map((c, i) => `
-        <div class="cert-item reveal ${delay(i)}">
-          <div class="cert-meta">
-            <p>${esc(c.year)}</p>
-            <p>${esc(c.category)}</p>
-          </div>
-          <div class="cert-body">
-            <h3 class="cert-name">${esc(c.name)}</h3>
-            <p class="cert-issuer">${esc(c.issuer)}</p>
-            <p class="cert-desc">${esc(c.desc)}</p>
-            ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener" class="cert-link">→ view certificate</a>` : ''}
-          </div>
-        </div>`).join(''),
+        <article class="exp-card cert-card reveal ${delay(i)}">
+          <p class="cert-top"><span class="exp-badge">${esc(c.category)}</span><span>${esc(c.year)}</span></p>
+          <h3 class="cert-name">${esc(c.name)}</h3>
+          <p class="cert-issuer">${esc(c.issuer)}</p>
+          <p class="cert-desc">${esc(c.desc)}</p>
+          ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener" class="cert-link">view certificate<span aria-hidden="true"> ↗</span></a>` : ''}
+        </article>`).join(''),
 
-  contact: ({ contact: c }) => `
-      <h3 class="contact-headline reveal reveal-delay-1">${esc(c.headline).replace(/ (?=\S+$)/, '<br />')}</h3>
-      <p class="contact-sub reveal reveal-delay-2">${esc(c.sub)}</p>`,
+  contact: ({ contact: c, person: p }) => `
+      <div class="contact-grid">
+        <div class="contact-intro">
+          <h3 class="contact-headline reveal reveal-delay-1">${esc(c.headline).replace(/ (?=\S+$)/, '<br />')}</h3>
+          <p class="contact-sub reveal reveal-delay-2">${esc(c.sub)}</p>
+        </div>
+        <div class="exp-card contact-email reveal reveal-delay-2">
+          <p class="contact-card-label">email</p>
+          <p class="contact-email-address">${esc(p.email)}</p>
+          <div class="contact-email-actions">
+            <a href="mailto:${esc(p.email)}" class="btn-primary">send email →</a>
+            <button type="button" class="btn-secondary" id="contact-copy" data-email="${esc(p.email)}" hidden>copy</button>
+            <span class="contact-copy-status" id="contact-copy-status" role="status"></span>
+          </div>
+        </div>
+        <ul class="contact-links" role="list">
+          ${SOCIAL_LINKS.map((key, i) => `<li class="reveal ${delay(i + 2)}">
+            <a href="${esc(p[key])}" target="_blank" rel="noopener" class="exp-card contact-link">
+              <span class="contact-card-label">${key}</span>
+              <span class="contact-link-handle">${esc(p[key].replace(/^https:\/\/(www\.)?/, ''))}</span>
+              <span class="contact-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>`).join('\n          ')}
+        </ul>
+      </div>`,
 };
 
 // The 3D keyboard keys skills by slug and needs an icon and a hex colour for each; reject bad data here, not in the browser.
@@ -148,7 +173,10 @@ for (const { name, icon, color } of allSkills) {
   seenSlugs.set(slug, name);
 }
 
+if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.person.email ?? '')) throw new Error('person.email must be an email address');
+for (const key of SOCIAL_LINKS) if (!/^https:\/\//.test(data.person[key] ?? '')) throw new Error(`person.${key} must be an https URL`);
 if (!Array.isArray(data.aboutFacts)) throw new Error('data.json needs an "aboutFacts" array');
+for (const e of data.education) if (!Array.isArray(e.coursework)) throw new Error(`education "${e.school}" needs a coursework array`);
 for (const p of data.projects) if (p.highlights && !Array.isArray(p.highlights)) throw new Error(`project "${p.name}" highlights must be an array`);
 for (const f of data.aboutFacts) {
   if (!f.label || !f.value) throw new Error(`aboutFacts entry ${JSON.stringify(f)} needs a label and a value`);
