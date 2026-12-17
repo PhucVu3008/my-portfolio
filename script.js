@@ -493,13 +493,10 @@ if (!prefersReducedMotion) initAsciiArt();
 
 // ── Typed terminal command ─────────────────────────────────────
 const commands = [
-  '// "Any fool can write code that a computer can understand."',
-  '// "First, solve the problem. Then, write the code." — John Johnson',
-  '// "Talk is cheap. Show me the code." — Linus Torvalds',
-  '// "Programs must be written for people to read." — Abelson & Sussman',
-  '// "Make it work, make it right, make it fast." — Kent Beck',
-  '// "Simplicity is the soul of efficiency." — Austin Freeman',
-  '// "The best error message is the one that never shows up."',
+  'git log --oneline | wc -l # 1,000+ ERP commits',
+  'ls ~/work # erp face-attendance koola-chat',
+  'cat stack # node react typescript postgres',
+  'mail evan # open to full-stack & AI roles',
 ];
 let cmdIndex   = 0;
 let charIndex  = 0;

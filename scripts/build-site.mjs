@@ -28,10 +28,11 @@ const logoFor = name => {
 
 // Fields named desc/bullets/highlights/about/outcome hold trusted HTML from data.json; everything else is escaped.
 const renderers = {
+  // Non-breaking spaces stop a wrapped headline from starting a line with "·" or splitting "AI & ERP".
   hero: ({ person: p }) => `
         <span class="hero-badge">[*]  ${esc(p.badge)}</span>
         <p class="hero-name">${esc(p.name)} <span class="hero-name-alias">— ${esc(p.alias)}</span></p>
-        <h1 class="hero-headline">${esc(p.headline)}</h1>
+        <h1 class="hero-headline">${esc(p.headline).replace(/ · /g, '&nbsp;· ').replace(/ &amp; /g, '&nbsp;&amp;&nbsp;')}</h1>
         <p class="hero-tagline">${esc(p.tagline)}</p>`,
 
   about: d => `
