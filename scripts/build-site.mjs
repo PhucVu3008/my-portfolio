@@ -160,6 +160,11 @@ const renderers = {
           </li>`).join('\n          ')}
         </ul>
       </div>`,
+
+  footer: ({ person: p }) => `
+          ${SOCIAL_LINKS.map(key => `<li><a href="${esc(p[key])}" target="_blank" rel="noopener">${key}</a></li>`).join('\n          ')}
+          <li><a href="mailto:${esc(p.email)}">email</a></li>
+          <li><a href="VuMinhPhuc-Resume.pdf" download>resume</a></li>`,
 };
 
 // The 3D keyboard keys skills by slug and needs an icon and a hex colour for each; reject bad data here, not in the browser.
