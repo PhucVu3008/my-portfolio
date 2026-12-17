@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "Evan Vu — Portfolio",
-    "description": "Vu Minh Phuc (Evan Vu) — Node.js Developer, B.Sc. Computer Science at Ton Duc Thang University (Graduated). Building production backends with Fastify, TypeScript, PostgreSQL, and AI integrations.",
+    "description": "Vu Minh Phuc (Evan Vu) — Full-Stack Developer at KOOLA, B.Sc. Computer Science at Ton Duc Thang University. Building ERP modules, face attendance, and real-time chat with Node.js, React, PostgreSQL, and AI.",
     "url": "https://phucvu3008.github.io/my-portfolio/",
     "ogImage": "og-image.png",
     "lang": "en"
@@ -9,27 +9,27 @@
   "person": {
     "name": "Vu Minh Phuc",
     "alias": "Evan",
-    "headline": "Backend Engineer (Node.js) · Computer Vision",
-    "tagline": "B.Sc. Computer Science, Ton Duc Thang University. Building production backends with Node.js + TypeScript, and exploring AI/ML & Computer Vision.",
-    "badge": "Node.js Developer @ KOOLA · open to backend & AI opportunities",
-    "location": "Ho Chi Minh City, Vietnam",
+    "headline": "Full-Stack Developer · AI & ERP",
+    "tagline": "B.Sc. Computer Science, Ton Duc Thang University. Shipping features end to end, from database to UI, with AI coding agents: ERP modules, face attendance, and real-time chat.",
+    "badge": "Full-Stack Developer @ KOOLA · open to full-stack & AI opportunities",
+    "location": "Lam Dong, Vietnam",
     "email": "vmphuc3008@gmail.com",
     "linkedin": "https://www.linkedin.com/in/evanvu",
     "github": "https://github.com/PhucVu3008",
     "kaggle": "https://www.kaggle.com/phucvu3008",
     "aptisUrl": "https://bit.ly/aptis-certificate"
   },
-  "about": "I'm a backend engineer at <strong>KOOLA International Technology Solutions</strong>, building production Node.js services with Fastify, TypeScript, and PostgreSQL — including a Gemini + pgvector AI assistant for koola.vn.<br><br>Right now I'm building an internal ERP for An Binh Foods (~200 employees, in pilot testing) and its face-attendance kiosk, with ArcFace recognition and multi-stage anti-spoofing.<br><br>B.Sc. Computer Science from Ton Duc Thang University. Three years of teaching code to kids taught me to explain technical work clearly.",
+  "about": "I'm a full-stack developer at <strong>KOOLA International Technology Solutions</strong> in Lam Dong. I own features end to end, from schema and API to UI, and work with AI coding agents (Claude Code, Cursor) every day.<br><br>Right now I build the ERP for <strong>An Binh Foods</strong>, KOOLA's sister company (~200 employees): warehouse, production and maintenance modules, plus a face-attendance kiosk with ArcFace recognition and multi-stage anti-spoofing. I also build the chat module of the KOOLA app.<br><br>I joined KOOLA as an intern in January 2026, building the koola.vn backend and its Gemini + pgvector assistant, and went full-time in June. B.Sc. Computer Science from Ton Duc Thang University; three years of teaching code to kids taught me to explain technical work clearly.",
   "aboutFacts": [
-    {"label": "role", "value": "Backend Engineer (Node.js)"},
+    {"label": "role", "value": "Full-Stack Developer"},
     {"label": "at", "value": "KOOLA"},
-    {"label": "building", "value": "ERP + face-attendance kiosk"},
-    {"label": "stack", "value": "Node.js, TypeScript, Postgres"},
+    {"label": "building", "value": "ERP, face attendance, KOOLA chat"},
+    {"label": "stack", "value": "Node.js, React, TypeScript, Postgres"},
     {"label": "exploring", "value": "Computer Vision, ArcFace"},
     {"label": "degree", "value": "B.Sc. CS, Ton Duc Thang Univ."},
-    {"label": "based in", "value": "Ho Chi Minh City, VN"},
+    {"label": "based in", "value": "Lam Dong, VN"},
     {"label": "english", "value": "B2 · APTIS certified", "href": "https://bit.ly/aptis-certificate"},
-    {"label": "status", "value": "open to backend & AI roles", "live": true}
+    {"label": "status", "value": "open to full-stack & AI roles", "live": true}
   ],
   "skills": [
     {
@@ -39,26 +39,6 @@
           "name": "Python",
           "icon": "devicon:python",
           "color": "#3776ab"
-        },
-        {
-          "name": "NumPy",
-          "icon": "devicon:numpy",
-          "color": "#4d77cf"
-        },
-        {
-          "name": "Pandas",
-          "icon": "devicon:pandas",
-          "color": "#150458"
-        },
-        {
-          "name": "scikit-learn",
-          "icon": "devicon:scikitlearn",
-          "color": "#f7931e"
-        },
-        {
-          "name": "PyTorch (basic)",
-          "icon": "devicon:pytorch",
-          "color": "#ee4c2c"
         },
         {
           "name": "OpenCV",
@@ -81,11 +61,6 @@
           "color": "#d97757"
         },
         {
-          "name": "OpenCode",
-          "icon": "si:opencode",
-          "color": "#211e1e"
-        },
-        {
           "name": "Cursor",
           "icon": "si:cursor",
           "color": "#111111"
@@ -106,6 +81,11 @@
           "color": "#008fd5"
         },
         {
+          "name": "React",
+          "icon": "devicon:react",
+          "color": "#61dafb"
+        },
+        {
           "name": "Fastify 4",
           "icon": "devicon:fastify",
           "color": "#262626"
@@ -119,21 +99,6 @@
           "name": "PostgreSQL",
           "icon": "ref:postgres",
           "color": "#146888"
-        },
-        {
-          "name": "MongoDB",
-          "icon": "ref:mongodb",
-          "color": "#00c51b"
-        },
-        {
-          "name": "REST API",
-          "icon": "lucide:webhook",
-          "color": "#e11d48"
-        },
-        {
-          "name": "JWT",
-          "icon": "si:jsonwebtokens",
-          "color": "#d63aff"
         }
       ]
     },
@@ -146,50 +111,53 @@
           "color": "#009fe8"
         },
         {
-          "name": "Nginx",
-          "icon": "ref:nginx",
-          "color": "#00a20b"
-        },
-        {
           "name": "GitHub Actions CI/CD",
           "icon": "devicon:githubactions",
           "color": "#2088ff"
         },
         {
-          "name": "Cloudflare Tunnel",
-          "icon": "ref:cloudflare",
-          "color": "#f38020"
-        },
-        {
-          "name": "Linux CLI",
-          "icon": "ref:linux",
-          "color": "#333537"
-        },
-        {
           "name": "Git",
           "icon": "ref:git",
           "color": "#ff4622"
-        },
-        {
-          "name": "GitHub",
-          "icon": "devicon:github",
-          "color": "#24292f"
         }
       ]
     }
   ],
   "experience": [
     {
-      "period": "Jan 2026 — Present",
+      "period": "Jun 2026 — Present",
       "company": "KOOLA International Technology Solutions",
-      "role": "Node.js Developer",
+      "role": "Full-Stack Developer",
       "bullets": [
-        "Built and maintained the production backend for <strong>koola.vn</strong> using Fastify 4 + TypeScript, serving bilingual (Vi/EN) content with a full admin API secured by JWT access/refresh tokens.",
-        "Integrated Google Gemini API with <strong>pgvector</strong> semantic search on PostgreSQL to power an AI chat assistant — handling embedding generation, vector similarity queries, and streaming responses.",
+        "Own features end to end (schema, API, UI) and ship them with AI coding agents (Claude Code, Cursor) on a spec-driven workflow (OpenSpec).",
+        "Building the ERP for <strong>An Binh Foods</strong>, KOOLA's sister company (~200 employees, dried-fruit manufacturing): 1,000+ commits since April 2026 across warehouse, production, maintenance (YCSC/YCKT), purchasing, HR timesheets, and RBAC.",
+        "Built the face-attendance kiosk: ArcFace recognition, MediaPipe Face Mesh landmarks, and a multi-stage anti-spoofing pipeline (blink EAR + head-nod liveness + MiniFASNetV2).",
+        "Prototyped a RAG + ReAct agent in the ERP's FastAPI AI service (document upload, tool registry, multi-step actions); its production scope was later narrowed to face attendance.",
+        "Building the chat module of the <strong>KOOLA app</strong>: the React web chat client with photo and file sending, reactions, emoji suggestions, mute / clear / leave-group actions, and a Socket.IO connection that re-authenticates and reconnects instead of dropping offline."
+      ],
+      "skills": [
+        "Node.js",
+        "TypeScript",
+        "React",
+        "PostgreSQL",
+        "Python",
+        "ArcFace",
+        "MediaPipe",
+        "Docker / Compose",
+        "GitHub Actions CI/CD",
+        "Claude Code",
+        "Cursor"
+      ]
+    },
+    {
+      "period": "Jan 2026 — May 2026",
+      "company": "KOOLA International Technology Solutions",
+      "role": "Software Engineer Intern",
+      "bullets": [
+        "Built the production backend for <strong>koola.vn</strong> with Fastify 4 + TypeScript, serving bilingual (Vi/EN) content with a full admin API secured by JWT access/refresh tokens.",
+        "Integrated the Google Gemini API with <strong>pgvector</strong> semantic search on PostgreSQL to power an AI chat assistant: embedding generation, vector similarity queries, and streaming responses.",
         "Designed raw-SQL repositories (no ORM) against PostgreSQL 16, authored migrations, and set up Prometheus health-check endpoints.",
-        "Containerised the entire stack (Fastify API + Next.js + Nginx + PostgreSQL) with Docker Compose and configured Cloudflare Tunnel for zero-trust ingress.",
-        "Shipped automated CI/CD via GitHub Actions: build, test, rsync deploy to VPS on every push to <code>main</code>.",
-        "Contributed face-attendance kiosk module to the company ERP: ArcFace recognition, MediaPipe Face Mesh landmark detection, and a multi-stage anti-spoofing pipeline (blink EAR + head-nod liveness + MiniFASNetV2)."
+        "Containerised the stack (Fastify API + Next.js + Nginx + PostgreSQL) with Docker Compose, configured Cloudflare Tunnel, and shipped CI/CD via GitHub Actions: build, test, rsync deploy on every push to <code>main</code>."
       ],
       "skills": [
         "Node.js",
@@ -197,13 +165,8 @@
         "Fastify 4",
         "Next.js 14",
         "PostgreSQL",
-        "JWT",
         "Docker / Compose",
-        "Nginx",
-        "Cloudflare Tunnel",
-        "GitHub Actions CI/CD",
-        "ArcFace",
-        "MediaPipe"
+        "GitHub Actions CI/CD"
       ]
     },
     {
@@ -258,11 +221,11 @@
       "category": "Full-Stack",
       "name": "ANBINHFOODS ERP — Intelligent Manufacturing Platform",
       "contributor": true,
-      "desc": "Company ERP for An Binh Foods, a dried-fruit manufacturer, covering quotation, purchasing, warehouse, vacuum-drying production, quality, finance, and HR.",
+      "desc": "ERP for An Binh Foods, KOOLA's sister company and a dried-fruit manufacturer, covering quotation, purchasing, warehouse, vacuum-drying production, quality, finance, and HR.",
       "highlights": [
-        "Three services: React 18 + Vite frontend, Express 5 + Prisma + PostgreSQL 16 backend (155 models, ~90 services), FastAPI AI service with a RAG chatbot and ReAct agent.",
-        "Built warehouse receipt/issue slip UI with print and Excel export, and the purchase request detail layout.",
-        "Refactored the maintenance request (YCSC) workflow; added test suites and the CI workflow (50 commits)."
+        "Three services: React 18 + Vite frontend, Express 5 + Prisma + PostgreSQL 16 backend (155 models, ~90 services), and a FastAPI AI service.",
+        "1,000+ commits since April 2026, most in the warehouse, production, and technical/maintenance (YCSC, YCKT) modules; also RBAC, HR timesheets, purchasing, and notifications.",
+        "Prototyped a RAG + ReAct agent (document upload, tool registry, multi-step actions) in the AI service before its scope narrowed to face attendance."
       ],
       "tags": [
         "React 18",
@@ -295,6 +258,27 @@
         "Python",
         "TypeScript",
         "OpenCV"
+      ],
+      "links": []
+    },
+    {
+      "period": "2026 – now",
+      "category": "Full-Stack",
+      "name": "KOOLA App — Chat Module",
+      "contributor": true,
+      "desc": "Real-time chat for the KOOLA app, a business networking platform with a NestJS API, a React web portal, and a React Native mobile app.",
+      "highlights": [
+        "Web chat client: photo and file sending with drag-and-drop, grouped albums, reactions, emoji suggestions, and mute / clear history / leave group actions.",
+        "Socket.IO connection that re-authenticates alongside calls and keeps reconnecting instead of going offline for good.",
+        "Cut re-renders in the composer and conversation list, measured with a render benchmark."
+      ],
+      "tags": [
+        "React",
+        "TypeScript",
+        "Socket.IO",
+        "TanStack Query",
+        "NestJS",
+        "React Native"
       ],
       "links": []
     },
@@ -365,28 +349,6 @@
           "href": "https://github.com/PhucVu3008/Trafic_Sign_Detection_NonAI"
         }
       ]
-    },
-    {
-      "period": "2025",
-      "category": "Desktop App",
-      "name": "GimJi Restaurant Management",
-      "contributor": true,
-      "desc": "Team project: restaurant management desktop app in C# WinForms with a 3-layer architecture.",
-      "highlights": [
-        "Owned the Order, Payment, and Login modules across UI, business logic, and data access."
-      ],
-      "tags": [
-        "C#",
-        "WinForms",
-        "3-Layer Architecture",
-        "SQL Server"
-      ],
-      "links": [
-        {
-          "label": "github",
-          "href": "https://github.com/thanhlongqax/GimJiRestaurant"
-        }
-      ]
     }
   ],
   "certifications": [
@@ -415,30 +377,39 @@
   ],
   "contact": {
     "headline": "Let's work together.",
-    "sub": "Currently a Node.js Developer at KOOLA — open to backend and AI/ML opportunities. Feel free to reach out — I will get back to you within 24 hours."
+    "sub": "Currently a Full-Stack Developer at KOOLA — open to full-stack and AI opportunities. Feel free to reach out — I will get back to you within 24 hours."
   },
   "resume": {
     "portfolioUrl": "https://phucvu3008.github.io/my-portfolio/",
-    "summary": "Node.js Developer at KOOLA with production experience in Fastify + TypeScript + PostgreSQL backends, Gemini AI integration with pgvector semantic search, and Docker/CI-CD infrastructure. Building an internal ERP for a ~200-employee food manufacturer (currently in development and pilot testing). Hands-on in computer vision (ArcFace face recognition, MediaPipe landmarks, multi-stage anti-spoofing).",
+    "summary": "Full-Stack Developer at KOOLA who owns features end to end with AI coding agents. Building the ERP for a ~200-employee food manufacturer (1,000+ commits across warehouse, production, maintenance, and HR), its face-attendance kiosk (ArcFace, multi-stage anti-spoofing), and the chat module of the KOOLA app. Earlier shipped the koola.vn backend with a Gemini + pgvector assistant.",
     "skillLines": [
-      "Languages: TypeScript, JavaScript, Python, C#, SQL",
-      "Backend: Node.js, Fastify 4, Express 5, REST API, JWT",
-      "AI / CV: Google Gemini, pgvector, ArcFace, MediaPipe, OpenCV, scikit-learn",
-      "Data: PostgreSQL 16, Prisma, MongoDB",
-      "DevOps: Docker / Compose, Nginx, GitHub Actions, Cloudflare Tunnel, Linux"
+      "Languages: TypeScript, JavaScript, Python, SQL",
+      "AI / CV: Google Gemini, pgvector, RAG, ArcFace, MediaPipe, OpenCV",
+      "Backend: Node.js, Fastify 4, Express 5, Prisma, PostgreSQL 16",
+      "Frontend: React, React Native, Socket.IO",
+      "DevOps & tools: Docker / Compose, GitHub Actions, Git, Claude Code, Cursor"
     ],
     "experience": [
       {
-        "period": "Jan 2026 — Present",
+        "period": "Jun 2026 — Present",
         "company": "KOOLA International Technology Solutions",
-        "location": "Ho Chi Minh City, Vietnam",
-        "role": "Node.js Developer",
+        "location": "Lam Dong, Vietnam",
+        "role": "Full-Stack Developer",
         "bullets": [
-          "Shipped production Fastify 4 + TypeScript backend for koola.vn serving bilingual (Vi/EN) content with JWT-secured admin API, deployed via GitHub Actions + rsync on every push to main.",
-          "Built Gemini-powered AI chat assistant with pgvector semantic search on PostgreSQL — embedding generation, vector similarity queries, and streaming responses.",
-          "Designed raw-SQL repositories against PostgreSQL 16 with migrations and Prometheus health checks; containerised full stack (API + Next.js + Nginx + Postgres) with Docker Compose + Cloudflare Tunnel.",
-          "Building internal ERP for An Binh Foods (~200 employees, dried-fruit manufacturing), currently in development and pilot testing: 50 commits across warehouse receipt/issue slip UI (print + Excel export), maintenance request (YCSC) workflow refactor, purchase request layouts, Jest test suites, and CI workflow.",
-          "Contributed face-attendance kiosk module to company ERP: ArcFace recognition, MediaPipe Face Mesh landmarks, multi-stage anti-spoofing (blink EAR + head-nod liveness + MiniFASNetV2)."
+          "Own features end to end (schema, API, UI) with AI coding agents (Claude Code, Cursor) on a spec-driven workflow (OpenSpec).",
+          "ERP for An Binh Foods (sister company, ~200 employees): 1,000+ commits since Apr 2026 across warehouse, production, maintenance, purchasing, HR timesheets, and RBAC (React + Express/Prisma/PostgreSQL + FastAPI).",
+          "Face-attendance kiosk: ArcFace recognition, MediaPipe Face Mesh, multi-stage anti-spoofing (blink EAR + head-nod liveness + MiniFASNetV2); prototyped a RAG + ReAct agent in the FastAPI AI service.",
+          "KOOLA app chat module: React web chat client with media sending, reactions, conversation actions, and resilient Socket.IO reconnect and re-auth."
+        ]
+      },
+      {
+        "period": "Jan 2026 — May 2026",
+        "company": "KOOLA International Technology Solutions",
+        "location": "Lam Dong, Vietnam",
+        "role": "Software Engineer Intern",
+        "bullets": [
+          "Shipped the production Fastify 4 + TypeScript backend for koola.vn (bilingual Vi/EN, JWT-secured admin API) with raw-SQL repositories on PostgreSQL 16 and CI/CD via GitHub Actions + rsync.",
+          "Built a Gemini-powered chat assistant with pgvector semantic search; containerised the stack (API + Next.js + Nginx + Postgres) with Docker Compose + Cloudflare Tunnel."
         ]
       },
       {
@@ -455,13 +426,24 @@
       {
         "name": "ANBINHFOODS ERP — Intelligent Manufacturing Platform",
         "meta": "2026 – now · Full-Stack · [contributor]",
-        "desc": "Internal ERP for a ~200-employee dried-fruit manufacturer, in development and pilot testing (React + Express/Prisma/Postgres + FastAPI AI service). 50 commits: warehouse slip UI with print/Excel export, maintenance workflow refactor, test suites, CI.",
+        "desc": "ERP for KOOLA's sister company, a ~200-employee dried-fruit manufacturer (React + Express/Prisma/Postgres + FastAPI AI service). 1,000+ commits since Apr 2026: warehouse, production, maintenance, HR, RBAC.",
         "tags": [
           "React",
           "Express",
           "Prisma",
           "PostgreSQL",
           "FastAPI"
+        ]
+      },
+      {
+        "name": "KOOLA App — Chat Module",
+        "meta": "2026 – now · Full-Stack · [contributor]",
+        "desc": "Real-time chat for a business networking app: media sending, reactions, conversation actions, resilient Socket.IO reconnect.",
+        "tags": [
+          "React",
+          "TypeScript",
+          "Socket.IO",
+          "NestJS"
         ]
       },
       {

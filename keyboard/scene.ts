@@ -54,8 +54,9 @@ export function createKeyboardScene(skills: readonly KeyboardSkill[], columns = 
   if (!skills.length || skills.length > 96) throw new RangeError("Choose between 1 and 96 keyboard skills");
   if (!Number.isInteger(columns) || columns < 1 || columns > 12) throw new RangeError("Keyboard columns must be between 1 and 12");
   if (new Set(skills.map((s) => s.name)).size !== skills.length) throw new Error("Keyboard skill names must be unique");
-  const cols = Math.min(columns, skills.length);
-  const rows = Math.ceil(skills.length / cols);
+  // columns is the widest a row may be; spread keys evenly so the last row is never left short (15 keys -> 5x3, not 6+6+3)
+  const rows = Math.ceil(skills.length / Math.min(columns, skills.length));
+  const cols = Math.ceil(skills.length / rows);
   const doc = createDocument("Portfolio skills");
   doc.root = [];
   doc.nodes = {};
